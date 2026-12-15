@@ -3,7 +3,27 @@
 Automatically turns raw sales data (`.xlsx` or `.csv`) into a polished,
 formatted Excel report with KPIs, summary tables, conditional formatting and charts.
 
-## Quick start
+## 🖱️ One-click run (easiest — no commands needed!)
+
+| Your computer | Double-click this file |
+|---|---|
+| **Windows** | `RUN_ME.bat` |
+| **macOS** | `RUN_ME.command` *(first time only: right-click → Open)* |
+| **Linux** | `run.sh` *(or run `./run.sh` in a terminal)* |
+
+That's it! The launcher will automatically:
+1. Find Python on your PC (and tell you if it's missing)
+2. Install the required packages — **first run only**
+3. Generate sample data if needed, then build the report
+4. **Open `output/sales_report.xlsx` for you** when finished
+
+> 💡 **Use your own data in one click (Windows):** drag-and-drop your
+> `.xlsx`/`.csv` file **onto `RUN_ME.bat`** — the report is built from your file.
+> On macOS/Linux: `./run.sh my_data.xlsx`
+
+> 📌 Want it on your Desktop? Right-click the launcher → *Send to → Desktop (shortcut)* on Windows, or drag it to the Dock/Desktop on macOS.
+
+## Quick start (manual / command line)
 
 ```bash
 cd excel_automation
