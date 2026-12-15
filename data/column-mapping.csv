@@ -1,0 +1,42 @@
+dashboard_column,required,type,example,what_if_missing
+employee_id,no,text,EMP-001,auto-generated ROW-001 (but manager_id linking needs real IDs)
+name,yes,text,Ayesha Khan,shows employee_id
+department,yes,text,Finance,"shows ""Unspecified"""
+job_title,no,text,Finance Manager,"shows ""—"""
+level,no,text,L2 (L1–L5),"shows ""—"" — level analysis skipped"
+manager_id,recommended,text,EMP-001 (blank for CEO),"org chart, span of control, reporting depth disabled (all 0)"
+hire_date,recommended,date,2019-11-15,tenure & hires trend blank
+tenure_years,no,number,6.8,auto-calculated from hire_date
+status,yes,text,Active / Inactive,"if column missing, all rows treated Active — no attrition shown"
+exit_date,recommended,date,2026-08-31,attrition count will miss leavers (leavers = Inactive + exit_date in last 12m)
+exit_type,no,text,Voluntary / Involuntary,no voluntary vs involuntary split
+exit_reason,no,text,Better opportunity,exit reasons chart empty
+gross_salary,yes,number,65000,payroll shows 0
+allowances,no,number,8000,treated 0
+bonus,no,number,5000,treated 0
+overtime,no,number,3000,treated 0
+deductions,no,number,4200,net salary = gross (approx)
+net_salary,no,number,76800,auto-calculated gross_total - deductions
+gross_total,no,number,76800,auto-calculated gross+allowances+bonus+overtime
+comp_ratio,no,number,1.05,band-breach flags skipped unless you add salary band columns (see below)
+gender,no,text,M/F,"gender chart shows ""Unspecified"""
+dob,no,date,1994-09-23,age chart missing (age auto-calculated if dob present)
+age,no,number,32,auto-calculated from dob
+city,no,text,Lahore,"city chart shows ""Unspecified"""
+work_mode,no,text,On-site / Hybrid / Remote,work mode chart empty
+qualification,no,text,Bachelor's,qualification analysis skipped
+source_of_hire,no,text,Referral,source column unused in current widgets
+shift,no,text,Day / Evening / Night,shift attrition chart empty
+performance_score,no,number,3.8 (1–5),performance bands & 9-box missing
+engagement_score,no,number,71 (0–100),"9-box, retention risk & HIPO missing"
+attendance_score,no,number,92 (%),not used in charts (available for future)
+last_review_date,no,date,2026-06-15,review-overdue check skipped
+leave_balance,no,number,9,leave liability stat missing
+contract_expiry,recommended,date,2027-03-15,contract expiry alerts off
+performance_band,no,text,Exceeds,auto-derived from performance_score
+is_high_potential,no,text,Yes/No,auto rule: Active + perf>=4.2 + engagement>=75 + tenure>=1.5y
+retention_risk,no,text,High/Medium/Low,"auto rule from engagement: <45 High, <62 Medium, else Low"
+span_of_control,no,number,6,auto-calculated from manager_id
+reporting_depth,no,number,2,auto-calculated from manager_id chain
+compliance_flag,no,text,Salary above band ceiling,(auto-generated if missing)
+people_flag,no,text,Span too wide (>12),"auto flags: no manager, span>12"

@@ -772,10 +772,17 @@ function openEmployee(r){
   $("#emp-backdrop").onclick = e=>{ if(e.target.id==="emp-backdrop") close(); };
 }
 
+const DATE_COLS = new Set(["hire_date","exit_date","dob","last_review_date","contract_expiry"]);
+const STATUS_COLS = new Set(["status","exit_type"]);
 function exportData(kind){
   const rows = H.VIEW().map(r=>{
     const o = {};
-    H.STORE.columns.forEach(c=> o[c] = r[c]);
+    H.STORE.columns.forEach(c=>{
+      let v = r[c];
+      if(v==null) v = "";
+      if(DATE_COLS.has(c) && typeof v==="string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) v = H.toISO(v); // keep as-is (ISO)
+      o[c] = v;
+    });
     return o;
   });
   let blob, name;

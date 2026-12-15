@@ -96,30 +96,208 @@ async function boot(){
 const TODAY = () => new Date((STORE.meta.generated_on || new Date().toISOString().slice(0,10)) + "T00:00:00");
 let ROWS = []; // normalised objects (all employees)
 
-const num = v => (v==="" || v==null) ? null : Number(v);
-const splitFlags = v => (v||"").split(";").map(s=>s.trim()).filter(Boolean);
+const num = v => { if(v==="" || v==null) return null; const n = Number(String(v).replace(/,/g,"").replace(/[^0-9.\-]/g,"")); return isNaN(n) ? null : n; };
+const splitFlags = v => String(v||"").split(/[;|]/).map(s=>s.trim()).filter(Boolean);
+
+// tolerant date parser: YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, Excel serial -> YYYY-MM-DD
+function toISO(v){
+  if(v==="" || v==null) return "";
+  const s = String(v).trim();
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  if(/^\d{5}$/.test(s)){ const d = new Date(Date.UTC(1899,11,30) + Number(s)*86400000); return d.toISOString().slice(0,10); }
+  const m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+  if(m){
+    let a=+m[1], b=+m[2], y=m[3].length===2 ? "20"+m[3] : m[3];
+    let d=a, mo=b;                       // Pakistan default: DD/MM/YYYY
+    if(a>12 && b<=12){ d=a; mo=b; } else if(b>12 && a<=12){ d=b; mo=a; }
+    return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  }
+  const dt = new Date(s);
+  if(!isNaN(dt.getTime())) return dt.toISOString().slice(0,10);
+  return s;
+}
+// tolerant status / exit_type mapping (user sheets often use different words)
+function normStatus(v){
+  const s = String(v||"").toLowerCase();
+  if(/(inactive|resign|terminat|quit|left|exit|former|dismiss|retir|separat|abscond)/.test(s)) return "Inactive";
+  if(/(active|working|current|employ|onboard|regular|permanent|present|confirm)/.test(s)) return "Active";
+  return v;
+}
+function normExitType(v){
+  const s = String(v||"").toLowerCase();
+  if(!s) return "";
+  if(/(invol|terminat|fire|dismiss|laid|redundan|abscond)/.test(s)) return "Involuntary";
+  if(/(vol|resign|quit|left|own)/.test(s)) return "Voluntary";
+  return v;
+}
+
+// --- column-name aliasing: HRIS/Excel exports use many different header names ---
+const ALIASES = {
+  employee_id: ["employee id","employee code","emp id","emp code","emp no","employee no","employee number","staff id","staff code","id","code","personnel number","personnel no","employee_id","employeeid"],
+  name: ["name","employee name","full name","emp name","staff name","employee full name","نام"],
+  gender: ["gender","sex"],
+  dob: ["dob","date of birth","birth date","birthdate","date_of_birth","b date"],
+  age: ["age"],
+  city: ["city","location","station","branch","work location","base location"],
+  department: ["department","dept","department name","dept name","function","division","unit"],
+  job_title: ["job title","designation","title","position","role","job_title","post"],
+  level: ["level","grade","band","job grade","job level","cadre","tier","scale"],
+  manager_id: ["manager id","manager code","reporting manager","reporting to","reports to","line manager","manager_id","manager","supervisor id","supervisor code","reporting manager id"],
+  hire_date: ["hire date","joining date","date of joining","doj","join date","hire_date","date joined","joined on","appointment date"],
+  tenure_years: ["tenure years","tenure","years of service","service years","tenure_years"],
+  status: ["status","employment status","employee status","active status","state","working status"],
+  exit_date: ["exit date","leaving date","date of leaving","last working day","lwd","resignation date","termination date","separation date","exit_date","relieving date"],
+  exit_type: ["exit type","separation type","termination type","exit_type"],
+  exit_reason: ["exit reason","reason for leaving","leaving reason","separation reason","exit_reason"],
+  gross_salary: ["gross salary","gross","basic salary","basic","salary","monthly salary","gross pay","gross_salary"],
+  allowances: ["allowances","allowance","house allowance","hra","other allowances","total allowances"],
+  bonus: ["bonus","incentive","incentives","annual bonus"],
+  overtime: ["overtime","ot","overtime pay","ot amount"],
+  deductions: ["deductions","deduction","total deductions","tax","income tax"],
+  net_salary: ["net salary","net pay","take home","net_salary"],
+  gross_total: ["gross total","total salary","total gross","ctc","gross_total"],
+  comp_ratio: ["comp ratio","compa ratio","compa-ratio","compa_ratio","comp_ratio"],
+  work_mode: ["work mode","mode","remote status","work arrangement","work_mode"],
+  qualification: ["qualification","education","degree","highest qualification"],
+  source_of_hire: ["source of hire","source","hiring source","recruitment source","source_of_hire"],
+  shift: ["shift","shift timing","duty shift"],
+  probation: ["probation","probation status","on probation"],
+  performance_score: ["performance score","performance rating","performance","perf rating","appraisal rating","rating","performance_score"],
+  performance_band: ["performance band","performance_band"],
+  engagement_score: ["engagement score","engagement","engagement survey score","engagement_score"],
+  attendance_score: ["attendance score","attendance %","attendance","attendance percentage"],
+  last_review_date: ["last review date","last appraisal date","review date","last_review_date"],
+  leave_balance: ["leave balance","leave balance days","annual leave balance","leave_balance"],
+  is_high_potential: ["is high potential","high potential","hipo","high potential flag"],
+  retention_risk: ["retention risk","risk","retention_risk"],
+  span_of_control: ["span of control","span","direct reports","span_of_control"],
+  reporting_depth: ["reporting depth","reporting_depth","org depth"],
+  contract_expiry: ["contract expiry","contract end date","contract expiry date","contract_expiry","contract end"],
+  email: ["email","email address","official email","work email"],
+  phone: ["phone","phone number","mobile","contact number","contact"],
+  compliance_flag: ["compliance flag","compliance_flags"],
+  people_flag: ["people flag","people_flags"],
+};
+const _aliasLookup = (()=>{
+  const m = {};
+  Object.entries(ALIASES).forEach(([canon, list]) => list.forEach(a => { m[a.toLowerCase().replace(/[^a-z0-9]/g,"")] = canon; }));
+  return m;
+})();
+function canonHeader(h){
+  const k = String(h||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  return _aliasLookup[k] || null;
+}
 
 function normalise(){
   const idx = Object.fromEntries(STORE.columns.map((c,i)=>[c,i]));
-  const get = (r,c) => idx[c]==null ? "" : (r[idx[c]] ?? "");
-  ROWS = STORE.rows.map(r => {
+  // map canonical field -> original column index (by alias), then copy original names too
+  const canon = {};
+  STORE.columns.forEach((c,i)=>{ const k = canonHeader(c); if(k && canon[k]==null) canon[k] = i; });
+  // also allow exact canonical names even if not in ALIASES
+  STORE.columns.forEach((c,i)=>{ if(idx[c]!=null && canon[c]==null) canon[c] = i; });
+  STORE._canon = canon;
+  ROWS = STORE.rows.map((r, i) => {
     const o = {};
-    STORE.columns.forEach((c,i)=> o[c] = (r[i] ?? "").toString().trim());
+    STORE.columns.forEach((c,j)=> o[c] = (r[j] ?? "").toString().trim());
+    Object.entries(canon).forEach(([k,j])=>{ if(o[k]==null || o[k]==="") o[k] = (r[j] ?? "").toString().trim(); });
+    if(STORE._canonError) console.warn("canonical map", canon);
     o.age = num(o.age); o.tenure_years = num(o.tenure_years);
     o.gross_salary = num(o.gross_salary)||0; o.gross_total = num(o.gross_total)||0;
     o.allowances = num(o.allowances)||0; o.bonus = num(o.bonus)||0; o.overtime = num(o.overtime)||0;
+    o.deductions = num(o.deductions)||0;
     o.net_salary = num(o.net_salary)||0; o.comp_ratio = num(o.comp_ratio);
     o.performance_score = num(o.performance_score); o.engagement_score = num(o.engagement_score);
     o.attendance_score = num(o.attendance_score); o.leave_balance = num(o.leave_balance);
     o.span_of_control = num(o.span_of_control)||0; o.reporting_depth = num(o.reporting_depth)||0;
     o.compliance_flags = splitFlags(o.compliance_flag);
     o.people_flags = splitFlags(o.people_flag);
-    o._index = idx;
+    // minimal fallbacks so charts never show blank labels
+    if(!o.employee_id) o.employee_id = "ROW-" + String(i+1).padStart(3,"0");
+    if(!o.name) o.name = o.employee_id;
+    if(!o.department) o.department = "Unspecified";
+    if(!o.level) o.level = "—";
+    if(!o.city) o.city = "Unspecified";
+    if(!o.job_title) o.job_title = "—";
     return o;
   });
   // manager names lookup
   const byId = Object.fromEntries(ROWS.map(r=>[r.employee_id, r]));
   ROWS.forEach(r => { r.manager_name = r.manager_id && byId[r.manager_id] ? byId[r.manager_id].name : ""; });
+
+  // ---- robustness layer: dates, status words, and derived columns ----
+  const today = TODAY();
+  if(!("status" in canon)) ROWS.forEach(r => r.status = (r.exit_date || r.exit_type) ? "Inactive" : "Active");
+  ROWS.forEach(r => {
+    ["dob","hire_date","exit_date","last_review_date","contract_expiry"].forEach(f => { if(r[f]) r[f] = toISO(r[f]); });
+    if(r.status) r.status = normStatus(r.status);
+    if(r.exit_type) r.exit_type = normExitType(r.exit_type);
+    if(r.age == null && r.dob){
+      const d = new Date(r.dob);
+      if(!isNaN(d)) r.age = today.getFullYear()-d.getFullYear()-((today.getMonth()<d.getMonth()||(today.getMonth()===d.getMonth()&&today.getDate()<d.getDate()))?1:0);
+    }
+    if(r.tenure_years == null && r.hire_date){
+      const h = new Date(r.hire_date);
+      if(!isNaN(h)) r.tenure_years = Math.round((today-h)/86400000/365.25*100)/100;
+    }
+    const comp = (r.gross_salary||0)+(r.allowances||0)+(r.bonus||0)+(r.overtime||0);
+    if(!r.gross_total && comp>0) r.gross_total = comp;
+    if(!r.net_salary && r.gross_total) r.net_salary = Math.max(0, r.gross_total - (r.deductions||0));
+    if(!r.performance_band && r.performance_score!=null){
+      r.performance_band = r.performance_score>=4.5?"Exceptional":r.performance_score>=3.5?"Exceeds":r.performance_score>=2.8?"Meets":"Needs improvement";
+    }
+    if(!r.is_high_potential) r.is_high_potential = (r.status==="Active" && r.performance_score!=null && r.performance_score>=4.2 && (r.engagement_score||0)>=75 && (r.tenure_years||0)>=1.5) ? "Yes":"No";
+    if(!r.retention_risk && r.status==="Active" && r.engagement_score!=null){
+      r.retention_risk = r.engagement_score<45?"High":r.engagement_score<62?"Medium":"Low";
+    }
+    if(r.retention_risk==null) r.retention_risk = "";
+  });
+
+  // if manager_id column actually contains manager NAMES, resolve them to employee IDs
+  const idSet = new Set(ROWS.map(r=>r.employee_id));
+  const nameToId = {};
+  ROWS.forEach(r=>{ if(r.name) nameToId[r.name.trim().toLowerCase()] = r.employee_id; });
+  let mgrNameHits = 0, mgrIdHits = 0;
+  ROWS.forEach(r=>{ if(r.manager_id){ if(idSet.has(r.manager_id)) mgrIdHits++; else if(nameToId[r.manager_id.trim().toLowerCase()]) mgrNameHits++; } });
+  if(mgrNameHits > mgrIdHits && mgrNameHits > 0){
+    ROWS.forEach(r=>{ if(r.manager_id && !idSet.has(r.manager_id)){ const id = nameToId[r.manager_id.trim().toLowerCase()]; if(id) r.manager_id = id; } });
+  }
+
+  // org derivations (only if the export doesn't already provide them)
+  const spanCount = {};
+  ROWS.forEach(r => { if(r.status==="Active" && r.manager_id) spanCount[r.manager_id] = (spanCount[r.manager_id]||0)+1; });
+  const byId2 = Object.fromEntries(ROWS.map(r=>[r.employee_id, r]));
+  const hasSpanCol = ("span_of_control" in canon) && ROWS.some(r=>r.span_of_control>0);
+  const hasDepthCol = ("reporting_depth" in canon) && ROWS.some(r=>r.reporting_depth>0);
+  ROWS.forEach(r => {
+    if(!hasSpanCol) r.span_of_control = spanCount[r.employee_id]||0;
+    if(!hasDepthCol){
+      let d=0, cur=r;
+      while(cur && cur.manager_id && byId2[cur.manager_id] && d<10){ d++; cur = byId2[cur.manager_id]; }
+      r.reporting_depth = d;
+    }
+  });
+
+  // flags synthesis (only when the export has no flag columns)
+  const hasPeopleCol = ("people_flag" in canon) && ROWS.some(r=>r.people_flag);
+  const hasComplCol = ("compliance_flag" in canon) && ROWS.some(r=>r.compliance_flag);
+  if(!hasPeopleCol || !hasComplCol){
+    const deptsWithMgr = new Set(ROWS.filter(r=>r.status==="Active" && r.manager_id).map(r=>r.department));
+    ROWS.forEach(r => {
+      if(!hasPeopleCol){
+        const f=[];
+        if(r.status==="Active" && !r.manager_id && deptsWithMgr.has(r.department)) f.push("No manager assigned");
+        if(r.status==="Active" && r.span_of_control>12) f.push("Span too wide (>12)");
+        r.people_flags = f; r.people_flag = f.join("; ");
+      }
+      if(!hasComplCol){
+        const f=[];
+        if(r.comp_ratio!=null && r.comp_ratio>1.15) f.push("Salary above band ceiling");
+        if(r.comp_ratio!=null && r.comp_ratio<0.85) f.push("Salary below band floor");
+        if(r.status==="Active" && r.contract_expiry && r.contract_expiry < isoDate(today)) f.push("Contract expired");
+        r.compliance_flags = f; r.compliance_flag = f.join("; ");
+      }
+    });
+  }
 }
 
 let FILTERS = { dept:"", city:"", level:"", status:"", q:"" };
@@ -153,10 +331,10 @@ function metrics(rows){
   const act = activeOf(rows);
   const today = TODAY();
   const d12 = new Date(today); d12.setFullYear(d12.getFullYear()-1);
-  const leavers12 = rows.filter(r => r.status==="Inactive" && r.exit_date && new Date(r.exit_date) >= d12 && new Date(r.exit_date) <= today);
+  const leavers12 = rows.filter(r => r.status==="Inactive" && r.exit_date && !isNaN(new Date(r.exit_date)) && new Date(r.exit_date) >= d12 && new Date(r.exit_date) <= today);
   const avgHead = act.length + leavers12.length/2;
   const voluntary12 = leavers12.filter(r=>r.exit_type==="Voluntary").length;
-  const hires12 = rows.filter(r => r.hire_date && new Date(r.hire_date) >= d12 && new Date(r.hire_date) <= today);
+  const hires12 = rows.filter(r => r.hire_date && !isNaN(new Date(r.hire_date)) && new Date(r.hire_date) >= d12 && new Date(r.hire_date) <= today);
 
   const payrollAnnual = act.reduce((s,r)=> s + r.gross_total*12, 0);
   const revenue = STORE.meta.annual_revenue_pkr || 0;
@@ -483,7 +661,7 @@ function sortRows(rows, key, dir){
 // expose
 window.HR = { $, $$, esc, fmtInt, fmt, fmtPct, fmtPKR, fmtPKRfull, MONTHS, daysBetween, pct, heatBg, heatText,
   STORE, ROWS:()=>ROWS, VIEW:()=>VIEW, FILTERS:()=>FILTERS, applyFilters:()=>applyFilters(), activeOf, baseView, metrics,
-  TODAY, isoDate, addDays, monthKey, monthLabel, lastMonths, svgOpen, niceMax, svgText, hbars, columns,
+  TODAY, isoDate, addDays, monthKey, monthLabel, lastMonths, toISO, svgOpen, niceMax, svgText, hbars, columns,
   groupedColumns, stackedBar, scatter, histogram, lineChart, donut, legend, scoreBar, riskChip, critFoot,
   statBox, sortRows, normalise, boot, setFilters:(f)=>{ Object.assign(FILTERS,f); } };
 

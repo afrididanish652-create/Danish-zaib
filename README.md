@@ -28,6 +28,9 @@ python3 -m http.server 8000   # http://localhost:8000
 | `scripts/generate_data.py` | **Demo** synthetic employee data generator (282 records, 46 cols) |
 | `scripts/build_embed.py` | CSV → `data/embed.js` (taake file:// par chale) |
 | `scripts/build_single_html.py` | Sab kuch ek `hr-dashboard-single.html` mein inline karta hai |
+| `scripts/apply_data.py` | Apni CSV ko dashboard mein daalne wala one-command script |
+| `data/column-mapping.csv` | Har column ka required/optional status + missing par kya hota hai |
+| `data/sample_minimal.csv` | Example CSV (different headers/date formats ke saath) |
 | `data/employee_master.csv` | Employee master file (synthetic demo data) |
 | `data/meta.json` | Company profile, revenue, generated date |
 | `data/hr_events.json` | Requisitions, headcount plan, training |
@@ -42,6 +45,46 @@ python3 -m http.server 8000   # http://localhost:8000
 python3 scripts/build_embed.py
 python3 scripts/build_single_html.py   # -> hr-dashboard-single.html (share karne wali single file)
 ```
+
+
+## Apna data kaise daalein (2 tareeqe)
+
+### Tareeqa 1 — Sirf 5–6 columns wali simple Excel/CSV (sab se aasan)
+
+`data/employee_master.csv` ki jagah apni CSV `data/` mein daal kar:
+
+```bash
+python3 scripts/apply_data.py apni_file.csv --company "Danish Zaib Logistics" --revenue 3120000000
+python3 scripts/build_embed.py && python3 scripts/build_single_html.py
+```
+
+`apply_data.py` khud header pehchanta hai — `Employee Code`, `Emp ID`, `Designation`, `DOJ`, `LWD`,
+`Gross Salary`, `Working/Resigned`, `DD/MM/YYYY` dates — sab auto map ho jata hai (aliases script ke andar hain).
+
+**Zaroori (must-have) columns:**
+
+| Column | Example | Kyun |
+|---|---|---|
+| `name` ya `employee_id` | Ayesha Khan / EMP-001 | pehchan |
+| `department` | Finance | sab charts ka base |
+| `status` | Active / Inactive (ya Working / Resigned / Left) | headcount + attrition |
+| `gross_salary` | 65000 | payroll |
+
+**Recommended (in ke bina dashboard adhura):** `hire_date` (tenure), `exit_date` (attrition),
+`manager_id` (org chart/span), `level` (L1–L5), `city`, `gender`, `engagement_score`, `performance_score`,
+`contract_expiry`, `qualification`, `dob`.
+
+**Auto-derive ho jate hain (aapko dene ki zaroorat nahi):** age (dob se), tenure (hire_date se),
+gross_total, net_salary, compa flags, span_of_control, reporting_depth, retention_risk, performance_band, high_potential, flags.
+
+### Tareeqa 2 — Full 46-column format
+
+`data/employee_master.csv` ka format copy karein (ya `data/sample_minimal.csv` se shuru karein).
+Har column ka detail + missing hone par kya hota hai: **`data/column-mapping.csv`**.
+
+### Excel dates ka dhyan
+`DD/MM/YYYY` (Pakistan default) aur `YYYY-MM-DD` dono chalte hain. Excel serial numbers bhi.
+Agar aapki sheet `MM/DD/YYYY` US format mein hai to 12 se kam din ambiguous ho sakte hain — CSV save karte waqt date format check karein.
 
 ## 7 tabs
 
