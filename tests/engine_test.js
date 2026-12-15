@@ -5,6 +5,7 @@ const files = [
   '../assets/js/data/policy-data.js',
   '../assets/js/data/config.js',
   '../assets/js/data/dummy-data.js',
+  '../assets/js/data/master-data.js',
   '../assets/js/engine/calc.js',
   '../assets/js/engine/store.js',
   '../assets/js/engine/nlu.js',

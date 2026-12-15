@@ -43,6 +43,31 @@ Demo clock: **15 December 2026**. Nov 2026 complete + payroll processed; Dec 202
 
 ---
 
+## 1b. Employee Master (real data — 665 employees)
+
+`data/employee_master_extracted.csv` → `assets/js/data/master-data.js` (`tools/build_master_data.py`)
+
+Employee Master sheet (aap ke screenshot se OCR-extracted — 665 employees, 62 locations, 61 Store Managers) prototype me **profile layer** ke tor par shamil hai:
+
+| Field | Detail |
+|-------|--------|
+| Employees | 665 (code 9-digit, e.g. `000040131`), 62 locations, clusters Bronze 241 / Silver 203 / Gold 107 / Diamond 50 / Platinum 64 |
+| Designations | Sales Associate Footwear 189, Non-Footwear 179, Stock Controller 147, Store Manager 61, Retail Coordinator 39, Gallery In-Charge 26, Imam Masjid 23 |
+| Status | Permanent 635, Trainee 30 |
+| Departments | Stylo Retial 580, Stylo Franchise 50, Stylo AJK Retail 34 |
+
+**Kaise use karein:**
+- **Store Manager login** = employee code (9 digits) + `demo1234` — e.g. `000008860` (CS High Street Sahiwal, 13 employees). Har store ka apna Store Manager (M2) login banta hai (61 stores). Login screen par "Real Employee Master logins" section me 4 ready chips hain.
+- Login ke baad "meri team dikhao" → us store ke saare employees (code, designation, cluster).
+- Kisi bhi employee ka **profile** (designation, store, cluster, department, joining date, service) Employee Master se verify hota hai: `"000040131 ka profile dikhao"` ya naam se (agar unique ho).
+- **Important (honest scope):** is prototype me **attendance / payroll / leave / roster / loan records sirf demo teams (M001–M006)** ke liye load hain. Master employees par aisi query aaye to bot *"record system me load nahi — guess nahi karunga, kindly HR se contact karein"* kehta hai (zero fake numbers).
+- Naam ambiguous ho (e.g. `Ali Raza` 8 employees, `Abdul Jabbar` 3) to bot disambiguation list deta hai — full name + code + store ke saath; code ke saath poochein to seedha answer.
+- Data source file milne par: `data/employee_master_extracted.csv` replace karein (koi OCR issue ho to theek karein) → `python3 tools/build_master_data.py` → single file rebuild `python3 tools/build_single_file.py`.
+
+> Note: OCR se aaya data hai — 4 employees ki joining date source me missing thi (`000029980, 000008750, 000038994, 000035330`), 1 ki designation missing (`000035330`, grade N-A). Bot in fields par guess nahi karta — "HR se confirm karein" kehta hai. Original Excel file se ye fields maslan verify kar lein.
+
+---
+
 ## 2. Features (jo is prototype me working hain)
 
 **A. Manager login & permission model**
@@ -141,6 +166,7 @@ assets/js/
     policy-data.js     # Policy knowledge base (single source of truth, status-tagged)
     config.js          # Master config: salary/commission matrices, allowances, statutory
     dummy-data.js      # AUTO-GENERATED demo dataset (managers, employees, attendance, payroll, leave, roster, loans, sales)
+    master-data.js     # AUTO-GENERATED Employee Master (665 real employees, 62 stores, 61 SM logins, profile only)
   engine/
     calc.js            # HRCalc — pure calculation functions
     store.js           # HRStore — data access + authz (manager→assignment→employees)
@@ -151,6 +177,8 @@ assets/js/
     document-engine.js # DocEngine — xlsx/csv/paste analysis
   ui/app.js            # UI controller (login, chat render, voice, attach, panel)
 tools/generate_dummy_data.py
+tools/build_master_data.py  # data/employee_master_extracted.csv → master-data.js
+data/employee_master_extracted.csv  # Employee Master (OCR-cleaned from screenshot)
 tools/build_single_file.py  # index.html + assets/ → one-file HTML bundle
 Stylo_HR_Assistant_SingleFile.html  # built bundle (shareable)
 samples/               # sample .xlsx files (salary, attendance)
@@ -197,7 +225,7 @@ Engine code me kuch badalne ki zaroorat nahi.
 ## 6. Tests
 
 ```bash
-node tests/assertions.js     # 114 assertions — auth, permissions, calcs, intents, Urdu, docs
+node tests/assertions.js     # 134 assertions — auth, permissions, calcs, intents, Urdu, docs, Employee Master layer
 node tests/engine_test.js    # printed transcript (manual review)
 node tests/ui_smoke.js       # jsdom UI smoke (needs /tmp/node_modules/jsdom)
 python3 tools/generate_dummy_data.py  # data regenerate (deterministic seed)

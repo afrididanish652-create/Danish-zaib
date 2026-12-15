@@ -30,6 +30,7 @@ const scripts = [
   'assets/js/data/policy-data.js',
   'assets/js/data/config.js',
   'assets/js/data/dummy-data.js',
+  'assets/js/data/master-data.js',
   'assets/js/engine/calc.js',
   'assets/js/engine/store.js',
   'assets/js/engine/nlu.js',
@@ -88,5 +89,20 @@ function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
   console.log('\nmessages count:', d.querySelectorAll('.msg').length);
   console.log('source panel text:', d.getElementById('sourcePanel').textContent.replace(/\s+/g, ' ').slice(0, 200));
   console.log('snapshot:', d.getElementById('snapshotCards').textContent.replace(/\s+/g, ' ').slice(0, 200));
+
+  /* ---- Employee Master login smoke ---- */
+  d.getElementById('logoutBtn').click();
+  await sleep(50);
+  d.getElementById('loginId').value = '000008860';
+  d.getElementById('loginPass').value = 'demo1234';
+  d.getElementById('loginForm').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  await sleep(80);
+  console.log('\n[MASTER] app visible:', !d.getElementById('appShell').hidden);
+  console.log('[MASTER] user name:', d.getElementById('userName').textContent);
+  console.log('[MASTER] team count:', d.getElementById('teamCount').textContent);
+  await ask('meri team dikhao');
+  await ask('000040131 ka profile dikhao');
+  await ask('000040131 ki attendance detail dikhao');
+  console.log('[MASTER] team item count:', d.querySelectorAll('#teamList .team-item').length);
   process.exit(0);
 })().catch(e => { console.log('FAIL', e); process.exit(1); });

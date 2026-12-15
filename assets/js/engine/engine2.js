@@ -23,6 +23,8 @@
   var ambiguousBlock = core.ambiguousBlock;
   var manageOwnBlock = core.managerOwnBlock;
   var detectStoreMention = core.detectStoreMention;
+  var profileOnlyBlock = core.profileOnlyBlock;
+  var joiningMissingBlock = core.joiningMissingBlock;
 
   /* ================================================================== */
   /* POLICY-ONLY HANDLERS                                                */
@@ -472,17 +474,31 @@
     var need = needEmp(ctx);
     if (need) return need;
     var lang = ctx.lang, emp = ctx.emp;
-    var svc = root.HRCalc.serviceText(emp.joiningDate);
+    var a = root.HRStore.employeeWithAssignment(emp, ctx.period);
+    var svc = emp.joiningDate ? root.HRCalc.serviceText(emp.joiningDate) : null;
+    var joinTxt = emp.joiningDate
+      ? (root.HRCalc.fmtDate(emp.joiningDate) + ' (' + svc.years + 'y ' + svc.remMonths + 'm ' + pick(lang, 'service', 'service', 'سروس') + ')')
+      : pick(lang, 'Master me missing — HR se confirm karein', 'Master me missing — HR se confirm karein', 'ماسٹر میں نہیں — HR سے تصدیق کریں');
     var blocks = [
       B.h(pick(lang, 'Employee profile — ' + emp.name, 'Employee profile — ' + emp.name, 'ملازم پروفائل — ' + emp.name)),
-      empMeta(ctx, emp),
       B.kv([
-        [pick(lang, 'Joining date', 'Joining date', 'تاریخِ شمولیت'), emp.joiningDate + ' (' + svc.years + 'y ' + svc.remMonths + 'm ' + pick(lang, 'service', 'service', 'سروس') + ')'],
+        [V[lang].name, emp.name + ' — ' + emp.code],
+        [pick(lang, 'Designation', 'Designation', 'عہدہ'), emp.designation + (emp.grade ? ' (' + emp.grade + ')' : '')],
         [pick(lang, 'Employee type', 'Employee type', 'ملازم قسم'), emp.employeeType],
+        [V[lang].store, a.activeStoreName + ' (' + a.activeStoreCode + ')'],
+        [V[lang].cluster, emp.cluster],
+        [pick(lang, 'Department', 'Department', 'ڈیپارٹمنٹ'), emp.department || '—'],
+        [pick(lang, 'Joining date', 'Joining date', 'تاریخِ شمولیت'), joinTxt],
         [pick(lang, 'Status', 'Status', 'حالت'), emp.status]
       ])
     ];
-    return makeReply(ctx, 'employee_profile', blocks, [src('Employee master (demo data)')]);
+    if (emp.masterOnly) {
+      blocks.push(B.note(pick(lang,
+        'Ye profile Employee Master (real data file) se hai. Is prototype me attendance / payroll / leave records sirf demo team (M001–M006) ke liye load hain — ' + emp.name + ' ka record load karte waqt HR se verify karein.',
+        'Ye profile Employee Master (real data file) se hai. Is prototype me attendance / payroll / leave records sirf demo team (M001–M006) ke liye load hain.',
+        'یہ پروفائل ایمپلائی ماسٹر (ریئل ڈیٹا فائل) سے ہے۔ اس پروٹوٹائپ میں حاضری / پے رول / چھٹیوں کے ریکارڈ صرف ڈیمو ٹیم کے لیے لوڈ ہیں۔')));
+    }
+    return makeReply(ctx, 'employee_profile', blocks, [src(emp.masterOnly ? 'Employee Master (OCR-extracted file)' : 'Employee master (demo data)', 'confirmed')]);
   };
 
   H.team_list = function (ctx) {
@@ -493,14 +509,23 @@
       var a = root.HRStore.assignmentFor(e.code, ctx.period);
       return [e.name, e.code, e.designation, root.HRStore.storeName(a ? a.storeCode : e.storeCode), e.cluster];
     });
+    var CAP = 120;
+    var truncated = list.length > CAP;
+    var shown = truncated ? rows.slice(0, CAP) : rows;
     var blocks = [
       B.p(pick(lang,
         'Aapki team (authorized employees) — ' + root.HRCalc.periodLabel(ctx.period) + ': ' + list.length + ' employees',
         'Aapki team (authorized employees) — ' + root.HRCalc.periodLabel(ctx.period) + ': ' + list.length + ' employees',
         'آپ کی ٹیم (مجاز ملازمین) — ' + root.HRCalc.periodLabel(ctx.period) + ': ' + list.length + ' ملازمین')),
-      B.table([pick(lang, 'Name', 'Name', 'نام'), 'Code', 'Designation', 'Store', 'Cluster'], rows)
+      B.table([pick(lang, 'Name', 'Name', 'نام'), 'Code', 'Designation', 'Store', 'Cluster'], shown)
     ];
-    return makeReply(ctx, 'team_list', blocks, [src('Manager assignment (current)', 'confirmed')]);
+    if (truncated) {
+      blocks.push(B.note(pick(lang,
+        'Table me pehle ' + CAP + ' employees dikhaye gaye hain (total ' + list.length + '). Kisi specific employee ka naam/code likh kar poochein.',
+        'Table me pehle ' + CAP + ' employees dikhaye gaye hain (total ' + list.length + '). Kisi specific employee ka naam/code likh kar poochein.',
+        'ٹیبل میں پہلے ' + CAP + ' ملازمین دکھائے گئے ہیں (کل ' + list.length + ')۔ کسی ملازم کا نام یا کوڈ لکھ کر پوچھیں۔')));
+    }
+    return makeReply(ctx, 'team_list', blocks, [src('Manager assignment (current) + Employee Master', 'confirmed')]);
   };
 
   H.employee_assignments = function (ctx) {
@@ -536,6 +561,7 @@
         root.HRCalc.periodLabel(ctx.period) + ' ki payroll processed nahi (draft month hai). November 2026 ki salary list poochein — example: "November salary list dikhao".',
         root.HRCalc.periodLabel(ctx.period) + ' کی پے رول پروسیس نہیں ہوئی۔ نومبر 2026 کی فہرست پوچھیں۔'))], []);
     }
+    var missingPay = list.length - rows.length;
     var byNet = rows.slice().sort(function (a, b) { return b.net - a.net; });
     var wantLow = /lowest|least|sabse kam|kam/.test(ctx.canon || '');
     var askedMax = /most|highest|max|maximum|sabse|top|zyada|ziada/.test(ctx.canon || '');
@@ -563,9 +589,9 @@
       })));
     }
     blocks.push(B.note(pick(lang,
-      'Salary/commission amounts DEMO placeholders hain (master file pending).',
-      'Salary/commission amounts DEMO placeholders hain (master file pending).',
-      'تنخواہ/کمیشن کی اقدار ڈیمو ہیں (ماسٹر فائل زیر التوا)۔')));
+      'Salary/commission amounts DEMO placeholders hain (master file pending).' + (missingPay > 0 ? ' ' + missingPay + ' employees (Employee Master) ka payroll record is prototype me load nahi hai — sirf demo employees ki salary dikhayi gayi hai.' : ''),
+      'Salary/commission amounts DEMO placeholders hain (master file pending).' + (missingPay > 0 ? ' ' + missingPay + ' employees (Employee Master) ka payroll record is prototype me load nahi hai — sirf demo employees ki salary dikhayi gayi hai.' : ''),
+      'تنخواہ/کمیشن کی اقدار ڈیمو ہیں (ماسٹر فائل زیر التوا)۔' + (missingPay > 0 ? ' ' + missingPay + ' ملازمین کا پے رول ریکارڈ لوڈ نہیں۔' : ''))));
     return makeReply(ctx, 'team_rank_salary', blocks, [src('Payroll ' + root.HRCalc.periodLabel(ctx.period) + ' (demo)')]);
   };
 
@@ -580,6 +606,7 @@
       rows.push({ e: e, annualRem: lb.annual.remaining, accrued: lb.annual.accrued, used: lb.annual.used, fam: lb.family.remaining, enc: lb.encashmentEstimate });
     });
     rows.sort(function (a, b) { return b.annualRem - a.annualRem; });
+    var missingLv = list.length - rows.length;
     var blocks = [
       B.h(pick(lang, 'Team leave balances — as of 15 Dec 2026', 'Team leave balances — as of 15 Dec 2026', 'ٹیم چھٹی بیلنس — 15 دسمبر 2026 تک')),
       B.table([pick(lang, 'Employee', 'Employee', 'ملازم'), 'Designation', pick(lang, 'Annual accrued', 'Annual accrued', 'جمع'), 'Used', 'Remaining', 'Family left', pick(lang, 'Encashment est.', 'Encashment est.', 'تخمینہ رقم')],
@@ -587,9 +614,9 @@
           return [r.e.name, r.e.designation, String(r.accrued), String(r.used), String(r.annualRem), String(r.fam), fmtMoney(r.enc)];
         })),
       B.note(pick(lang,
-        'Entitlement 12/year (1 per month accrual), carry forward nahi. Leaver ko encashment nahi milti. Encashment estimate fiscal year ke end par unused leaves × (gross ÷ 30).',
-        'Entitlement 12/year (1 per month accrual), carry forward nahi. Leaver ko encashment nahi milti. Encashment estimate fiscal year ke end par unused leaves × (gross ÷ 30).',
-        'حق 12/سال (ماہانہ 1)، کیری فارورڈ نہیں۔ استعفیٰ دینے والے کو رقم نہیں۔ تخمینہ: غیر استعمال شدہ × (gross ÷ 30)۔'))
+        'Entitlement 12/year (1 per month accrual), carry forward nahi. Leaver ko encashment nahi milti. Encashment estimate fiscal year ke end par unused leaves × (gross ÷ 30).' + (missingLv > 0 ? ' ' + missingLv + ' employees ka leave record is prototype me load nahi hai.' : ''),
+        'Entitlement 12/year (1 per month accrual), carry forward nahi. Leaver ko encashment nahi milti. Encashment estimate fiscal year ke end par unused leaves × (gross ÷ 30).' + (missingLv > 0 ? ' ' + missingLv + ' employees ka leave record is prototype me load nahi hai.' : ''),
+        'حق 12/سال (ماہانہ 1)، کیری فارورڈ نہیں۔ استعفیٰ دینے والے کو رقم نہیں۔ تخمینہ: غیر استعمال شدہ × (gross ÷ 30)۔' + (missingLv > 0 ? ' ' + missingLv + ' ملازمین کا چھٹی ریکارڈ لوڈ نہیں۔' : '')))
     ];
     return makeReply(ctx, 'team_leave', blocks, [src('Leave policy (confirmed) + demo leave data')]);
   };
@@ -629,6 +656,19 @@
     }
     if (ctx.emp) return H.attendance_summary(ctx);
     var lateOnly = /late/.test(ctx.canon || '') && !/absent/.test(ctx.canon || '');
+    var withData = list.filter(function (e) { return root.HRStore.attendanceFor(e.code, ctx.period).length > 0; });
+    if (!withData.length) {
+      return makeReply(ctx, 'attendance_issues_team', [
+        B.warn(pick(lang,
+          'Is team ke employees Employee Master me hain, lekin prototype me inka attendance record load nahi hai — is liye main attendance issue list nahi de sakta (koi number guess nahi karunga). Kindly apne HR representative se contact karein.',
+          'Is team ke employees Employee Master me hain, lekin prototype me inka attendance record load nahi hai — is liye attendance issue list nahi de sakta (koi number guess nahi karunga). Kindly apne HR representative se contact karein.',
+          'اس ٹیم کے ملازمین ایمپلائی ماسٹر میں ہیں، لیکن پروٹوٹائپ میں ان کا حاضری ریکارڈ لوڈ نہیں — اس لیے حاضری مسائل کی فہرست نہیں دے سکتا۔ براہِ کرم HR سے رابطہ کریں۔')),
+        B.note(pick(lang,
+          'Attendance records is prototype me demo teams (M001–M006 logins) ke liye available hain.',
+          'Attendance records is prototype me demo teams (M001–M006 logins) ke liye available hain.',
+          'حاضری ریکارڈ اس پروٹوٹائپ میں ڈیمو ٹیموں (M001–M006) کے لیے دستیاب ہیں۔'))
+      ], [src('Employee Master (profile only) — attendance not loaded', 'confirmed')]);
+    }
     var rows = [];
     var issuePeople = [];
     list.forEach(function (e) {
@@ -1446,11 +1486,23 @@
     };
     var handler = route(intent);
     var reply;
+    // Employee Master (real data) me profile hai lekin attendance/payroll/leave
+    // records load nahi — in intents par honest "record loaded nahi" reply.
+    var DATA_DEPENDENT = {
+      attendance_summary: 1, deduction_explain: 1, salary_summary: 1, commission_calc: 1,
+      leave_balance: 1, leave_encashment: 1, roster: 1, loan_status: 1, late_impact: 1,
+      notice_deduction: 1, pfcf_calc: 1, advance_calc: 1, marriage_self: 1, marriage_sister: 1,
+      deduction_carton: 1, deduction_inventory: 1, attendance_issues_team: 1
+    };
     try {
       if (ctx.denied) {
         reply = core.deniedBlock(ctx, ctx.denied);
       } else if (ctx.unknownNameToken && EMP_SPECIFIC[intent] && !ctx.emp && !ctx.ambiguous) {
         reply = core.unknownEmployeeBlock(ctx, ctx.unknownNameToken);
+      } else if (ctx.emp && ctx.emp.masterOnly && DATA_DEPENDENT[intent] && !ctx.attachment) {
+        reply = profileOnlyBlock(ctx, ctx.emp, intent === 'leave_balance' || intent === 'leave_encashment' ? 'leave' :
+          (intent === 'pfcf_calc' || intent === 'advance_calc' || intent === 'loan_status' ? 'PF/CF / loan / advance' :
+            (intent === 'roster' ? 'roster' : 'attendance / salary')));
       } else {
         reply = handler(ctx);
       }

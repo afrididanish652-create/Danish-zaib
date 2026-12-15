@@ -39,25 +39,49 @@
   };
 
   function detectStoreMention(canon) {
-    // by store code (canonicalized dashes removed -> "104053") or by store name words
-    var m = canon.match(/\b(1040\d{2}|1041\d{2})\b/);
-    if (m) return m[1];
+    // by store code (e.g. "104053", "101006") — master + demo stores
+    var codes = canon.match(/\b(\d{6})\b/g) || [];
+    for (var ci = 0; ci < codes.length; ci++) {
+      if (root.HRStore.findStore(codes[ci])) return codes[ci];
+    }
+    // by store name words
     var hit = null;
-    DUMMY_DATA.stores.forEach(function (s) {
+    var toks = canon.split(' ');
+    var GENERIC = ['store', 'mall', 'main', 'new', 'high', 'street', 'clifton', 'boulevard', 'bazaar', 'chowk', 'road', 'cant', 'cantt', 'town', 'city'];
+    root.HRStore.allStores().forEach(function (s) {
       var nm = root.HRStore.normalizeText(s.name);
-      var words = nm.split(' ').filter(function (w) { return w.length > 3 && ['store', 'mall', 'main', 'new', 'high', 'street', 'clifton', 'boulevard', 'bazaar', 'chowk'].indexOf(w) < 0; });
-      var matched = words.filter(function (w) { return canon.split(' ').indexOf(w) >= 0; });
+      var words = nm.split(' ').filter(function (w) { return w.length > 3 && GENERIC.indexOf(w) < 0; });
+      var matched = words.filter(function (w) { return toks.indexOf(w) >= 0; });
       if (matched.length >= 1 && (words.length <= 2 ? matched.length === words.length : matched.length >= 2)) {
         hit = s.code;
       }
     });
+    // unique single-word store name match (e.g. "Defence")
+    if (!hit) {
+      var hits = {};
+      root.HRStore.allStores().forEach(function (s) {
+        var nm = root.HRStore.normalizeText(s.name);
+        var words = nm.split(' ').filter(function (w) { return w.length > 4 && GENERIC.indexOf(w) < 0 && w !== 'stylo'; });
+        words.forEach(function (w) { if (toks.indexOf(w) >= 0) hits[s.code] = (hits[s.code] || 0) + 1; });
+      });
+      var keys = Object.keys(hits);
+      if (keys.length === 1) hit = keys[0];
+    }
     return hit;
   }
 
   function detectEmployeeCode(input) {
-    var m = String(input).match(/E\s?-?\d{6}\s?-?\d{1,2}/i);
-    if (!m) return null;
-    return m[0].toUpperCase().replace(/\s+/g, '').replace(/^E(?=\d)/, 'E-').replace(/(\d{6})(\d{1,2})$/, '$1-$2');
+    var s = String(input);
+    var m = s.match(/E\s?-?\d{6}\s?-?\d{1,2}/i);
+    if (m) return m[0].toUpperCase().replace(/\s+/g, '').replace(/^E(?=\d)/, 'E-').replace(/(\d{6})(\d{1,2})$/, '$1-$2');
+    // Employee Master codes: 9 digits (e.g. 000040131) — also accept short form (40131 -> 000040131)
+    var nums = s.match(/\b\d{5,9}\b/g) || [];
+    for (var i = 0; i < nums.length; i++) {
+      var n = nums[i];
+      var cand = n.length === 9 ? n : ('000000000' + n).slice(-9);
+      if (root.HRStore && root.HRStore.findEmployee && root.HRStore.findEmployee(cand)) return cand;
+    }
+    return null;
   }
 
   function matchEmployeeInText(canon, list) {
@@ -65,17 +89,31 @@
     var toks = canon.split(' ').filter(Boolean);
     var set = {};
     toks.forEach(function (t) { set[t] = 1; });
+    var arr = list || [];
+    // Query ke wo tokens jo kisi bhi employee ke naam ka hissa hain
+    // (e.g. "abdul akbar" -> known = {abdul, akbar}). Partial match tabhi
+    // valid hai jab candidate ke naam me ye saare known tokens match karein.
+    var known = {};
+    arr.forEach(function (e) {
+      root.HRStore.normalizeText(e.name).split(' ').forEach(function (p) {
+        if (p.length >= 3 && set[p]) known[p] = 1;
+      });
+    });
+    var knownCount = Object.keys(known).length;
     var full = [], partial = [];
-    (list || []).forEach(function (e) {
+    arr.forEach(function (e) {
       var n = root.HRStore.normalizeText(e.name);
       var parts = n.split(' ');
       if (padded.indexOf(' ' + n + ' ') >= 0) { full.push(e); return; }
       var hits = parts.filter(function (p) { return p.length >= 3 && set[p]; });
+      if (!hits.length) return;
+      var distinct = hits.filter(function (x, i) { return hits.indexOf(x) === i; });
+      if (knownCount && distinct.length < knownCount) return;
       var firstHit = parts.length > 0 && parts[0].length >= 3 && set[parts[0]] === 1;
-      if (hits.length >= 2 || (hits.length >= 1 && firstHit)) partial.push({ e: e, hits: hits.length, first: firstHit });
+      if (!(distinct.length >= 2 || firstHit)) return;   // single surname token akela match na kare
+      partial.push({ e: e, hits: distinct.length, first: firstHit });
     });
     if (full.length) return { matches: full, exact: true };
-    // if a partial hit has 2+ name tokens matched -> strong
     var strong = partial.filter(function (p) { return p.hits >= 2; }).map(function (p) { return p.e; });
     if (strong.length) return { matches: strong, exact: false };
     return { matches: partial.map(function (p) { return p.e; }), exact: false };
@@ -131,22 +169,26 @@
     //      kisi aur team ka hai to clearly access-denied dikhana hai.
     //   2) Phir apni accessible team me partial match (e.g. "Sana" -> Sana Yousaf).
     if (!ctx.emp && !ctx.denied) {
-      var globalFull = matchEmployeeInText(canon, DUMMY_DATA.employees);
+      var allEmps = root.HRStore.allEmployees ? root.HRStore.allEmployees() : DUMMY_DATA.employees;
+      var globalFull = matchEmployeeInText(canon, allEmps);
       var fullOnly = globalFull.exact ? globalFull.matches : [];
       if (fullOnly.length === 1) {
         var g = fullOnly[0];
-        if (accessible.indexOf(g) >= 0 && (session.role === 'hr' || ctx.list.indexOf(g) >= 0)) ctx.emp = g;
+        if (ctx.list.indexOf(g) >= 0) ctx.emp = g;
         else ctx.denied = g;
       } else if (fullOnly.length > 1) {
-        ctx.ambiguous = fullOnly.filter(function (m) { return accessible.indexOf(m) >= 0; });
-        if (!ctx.ambiguous.length) ctx.ambiguous = fullOnly;
+        var accFull = fullOnly.filter(function (m) { return ctx.list.indexOf(m) >= 0; });
+        if (accFull.length === 1) ctx.emp = accFull[0];
+        else if (accFull.length > 1) ctx.ambiguous = accFull;
+        else if (session.role !== 'hr') { ctx.denied = fullOnly[0]; ctx.deniedMulti = fullOnly.length; }
+        else ctx.ambiguous = fullOnly;
       } else {
         var res = matchEmployeeInText(canon, ctx.list);
         if (res.matches.length === 1) ctx.emp = res.matches[0];
         else if (res.matches.length > 1) ctx.ambiguous = res.matches;
         else if (session.role !== 'hr') {
-          var allRes = matchEmployeeInText(canon, DUMMY_DATA.employees);
-          if (allRes.matches.length === 1 && accessible.indexOf(allRes.matches[0]) < 0) ctx.denied = allRes.matches[0];
+          var allRes = matchEmployeeInText(canon, allEmps);
+          if (allRes.matches.length === 1 && ctx.list.indexOf(allRes.matches[0]) < 0) ctx.denied = allRes.matches[0];
         }
       }
     }
@@ -192,10 +234,21 @@
     if (!ctx.emp && !ctx.denied && !ctx.ambiguous && !ctx.own) {
       var STOP_CAP = { what: 1, which: 1, who: 1, where: 1, when: 1, why: 1, how: 1, please: 1, show: 1, tell: 1, explain: 1, list: 1, check: 1, november: 1, december: 1, nov: 1, dec: 1, pf: 1, cf: 1, hr: 1, eobi: 1, pessi: 1, jubilee: 1, store: 1, manager: 1, sales: 1, associate: 1, retail: 1, coordinator: 1, stock: 1, controller: 1, gallery: 1, in: 1, charge: 1, my: 1, team: 1, staff: 1, salary: 1, leave: 1, attendance: 1, late: 1, annual: 1, family: 1, owner: 1, the: 1, is: 1, are: 1, of: 1, for: 1, and: 1, can: 1, you: 1, do: 1, does: 1, this: 1, that: 1, total: 1, all: 1, get: 1, give: 1, week: 1, weekly: 1, off: 1, day: 1, payment: 1, policy: 1, rules: 1, rule: 1, loan: 1, advance: 1, commission: 1, deduction: 1, roster: 1, shift: 1, notice: 1, bond: 1, mr: 1, mrs: 1, miss: 1 };
       var capTok = null;
-      String(input || '').split(/[^A-Za-z]+/).forEach(function (w) {
-        if (!w || capTok) return;
-        if (/^[A-Z][a-z]{2,}$/.test(w) && !STOP_CAP[w.toLowerCase()]) capTok = w;
-      });
+      var words = String(input || '').split(/[^A-Za-z]+/).filter(Boolean);
+      for (var wi = 0; wi < words.length; wi++) {
+        var w = words[wi];
+        if (/^[A-Z][a-z]{2,}$/.test(w) && !STOP_CAP[w.toLowerCase()]) {
+          // consecutive capitalized tokens ko ek naam phrase samjho ("Abdul Akbar")
+          var phrase = [w];
+          for (var wj = wi + 1; wj < words.length; wj++) {
+            var nw = words[wj];
+            if (/^[A-Z][a-z]+$/.test(nw) && !STOP_CAP[nw.toLowerCase()]) phrase.push(nw);
+            else break;
+          }
+          capTok = phrase.join(' ');
+          break;
+        }
+      }
       if (capTok) ctx.unknownNameToken = capTok;
     }
 
@@ -262,6 +315,12 @@
       'رسائی نہیں ہے: ' + emp.name + ' (' + emp.code + ') آپ کے مقرر کردہ اسٹور/ٹیم میں نہیں ہیں (وہ ' + a.activeStoreName + ' — اسٹور ' + a.activeStoreCode + ' میں ہیں)۔ مینیجر صرف اپنے اسٹور کے ملازمین کا ڈیٹا دیکھ سکتا ہے۔'
     );
     var blocks = [B.warn(msg)];
+    if (ctx.deniedMulti && ctx.deniedMulti > 1) {
+      blocks.push(B.note(pick(lang,
+        'Note: "' + emp.name + '" naam ke ' + ctx.deniedMulti + ' employees master me hain — in me se koi bhi aapki team me nahi hai.',
+        'Note: "' + emp.name + '" naam ke ' + ctx.deniedMulti + ' employees master me hain — in me se koi bhi aapki team me nahi hai.',
+        'نوٹ: "' + emp.name + '" نام کے ' + ctx.deniedMulti + ' ملازمین ماسٹر میں ہیں — ان میں سے کوئی بھی آپ کی ٹیم میں نہیں ہے۔')));
+    }
     if (stores.length) {
       blocks.push(B.p(pick(lang,
         'Aapke assigned store(s): ' + stores.join(', ') + '. Aap apni team ke employees ke baare me pooch sakte hain.',
@@ -273,13 +332,22 @@
 
   function ambiguousBlock(ctx) {
     var lang = ctx.lang;
-    var names = ctx.ambiguous.map(function (e) { return e.name + ' — ' + e.designation; });
-    return {
+    var names = ctx.ambiguous.slice(0, 12).map(function (e) {
+      var a = root.HRStore.employeeWithAssignment(e, ctx.period);
+      return e.name + ' — ' + e.designation + ' · ' + e.code + ' · ' + a.activeStoreName + ' (' + a.activeStoreCode + ')';
+    });
+    if (ctx.ambiguous.length > 12) names.push('… +' + (ctx.ambiguous.length - 12) + ' more');
+    var quick = ctx.ambiguous.slice(0, 6).map(function (e) {
+      return { label: e.name + ' · ' + e.code, q: e.code + ' — ' + (ctx.raw || 'profile') };
+    });
+    var out = {
       blocks: [
         B.p(pick(lang, 'Ek se zyada employees match karte hain. Poora naam ya employee code bata dein:', 'Ek se zyada employees match karte hain. Poora naam ya employee code bata dein:', 'ایک سے زیادہ ملازمین میچ کرتے ہیں۔ پورا نام یا ملازم کوڈ بتائیں:')),
         B.ul(names)
       ], sources: []
     };
+    if (quick.length) out.quickActions = quick;
+    return out;
   }
 
   function managerOwnBlock(ctx) {
@@ -296,6 +364,46 @@
     };
   }
 
+  /* Employee Master me profile hai lekin attendance/payroll/leave record nahi
+     (prototype me rich records sirf demo dataset ke liye hain) — guess nahi,
+     honest answer + HR contact. */
+  function profileOnlyBlock(ctx, emp, what) {
+    var lang = ctx.lang;
+    var a = root.HRStore.employeeWithAssignment(emp, ctx.period);
+    var whatEn = what || 'attendance / salary / leave';
+    var blocks = [
+      B.warn(pick(lang,
+        emp.name + ' (' + emp.code + ') ka record Employee Master me mila hai, lekin is prototype me ' + whatEn + ' ka data sirf demo employees ke liye shamil hai. ' + emp.name + ' ka ' + whatEn + ' record system me load nahi — main is baare me koi number guess nahi karunga. Kindly apne HR representative se contact karein.',
+        emp.name + ' (' + emp.code + ') ka record Employee Master me mila hai, lekin is prototype me ' + whatEn + ' ka data sirf demo employees ke liye shamil hai. ' + emp.name + ' ka record system me load nahi — koi number guess nahi karunga. Kindly apne HR representative se contact karein.',
+        emp.name + ' (' + emp.code + ') کا ریکارڈ ایمپلائی ماسٹر میں ملا ہے، لیکن اس پروٹوٹائپ میں ' + whatEn + ' کا ڈیٹا صرف ڈیمو ملازمین کے لیے شامل ہے۔ ان کا ریکارڈ سسٹم میں لوڈ نہیں — میں کوئی نمبر اندازے سے نہیں بتاؤں گا۔ براہِ کرم اپنے HR نمائندے سے رابطہ کریں۔')),
+      B.kv([
+        [V[lang].name, emp.name + ' — ' + emp.code],
+        [V[lang].designation, emp.designation + ' (' + emp.employeeType + ')'],
+        [V[lang].store, a.activeStoreName + ' (' + a.activeStoreCode + ')'],
+        [V[lang].cluster, emp.cluster],
+        [V[lang].joining, emp.joiningDate || pick(lang, '— (not in master)', '— (not in master)', '— (ماسٹر میں نہیں)')]
+      ]),
+      B.note(pick(lang,
+        'Employee Master se sirf profile data (naam, code, designation, store, cluster, joining date, department) verify hota hai. Attendance / payroll / leave records is prototype me demo team (M001–M006) ke liye available hain.',
+        'Employee Master se sirf profile data verify hota hai (naam, code, designation, store, cluster, joining date). Attendance / payroll / leave records is prototype me demo team (M001–M006) ke liye available hain.',
+        'ایمپلائی ماسٹر سے صرف پروفائل ڈیٹا کی تصدیق ہوتی ہے۔ حاضری / پے رول / چھٹیوں کے ریکارڈ اس پروٹوٹائپ میں ڈیمو ٹیم کے لیے دستیاب ہیں۔'))
+    ];
+    return { blocks: blocks, sources: [src('Employee Master (OCR-extracted file)', 'confirmed')] };
+  }
+
+  function joiningMissingBlock(ctx, emp) {
+    var lang = ctx.lang;
+    return {
+      blocks: [
+        B.warn(pick(lang,
+          emp.name + ' (' + emp.code + ') ki joining date Employee Master me missing hai, is liye service / eligibility calculate nahi ho sakti. Kindly apne HR representative se contact karein.',
+          emp.name + ' (' + emp.code + ') ki joining date Employee Master me missing hai — service / eligibility calculate nahi ho sakti. Kindly apne HR representative se contact karein.',
+          emp.name + ' (' + emp.code + ') کی تاریخِ شمولیت ماسٹر میں موجود نہیں — سروس/اہلیت کا حساب نہیں ہو سکتا۔ براہِ کرم HR سے رابطہ کریں۔')),
+        B.note(pick(lang, 'Master me missing field ko guess nahi kiya jata — HR se confirm karwana hoga.', 'Master me missing field ko guess nahi kiya jata — HR se confirm karwana hoga.', 'ماسٹر میں غائب فیلڈ کا اندازہ نہیں لگایا جاتا — HR سے تصدیق ضروری ہے۔'))
+      ], sources: [src('Employee Master (OCR-extracted file)', 'confirmed')]
+    };
+  }
+
   function needEmp(ctx, fallbackHandler) {
     if (ctx.denied) return deniedBlock(ctx, ctx.denied);
     if (ctx.ambiguous) return ambiguousBlock(ctx);
@@ -303,7 +411,7 @@
     if (ctx.own === 'manager') return managerOwnBlock(ctx);
     if (ctx.own === 'hr') {
       return {
-        blocks: [B.p(pick(ctx.lang, 'HR view me "my" record nahi hota — kisi employee ka naam ya code bata dein (sab 27 employees accessible hain).', 'HR view me "my" record nahi hota — kisi employee ka naam ya code bata dein (sab 27 employees accessible hain).', 'HR ویو میں "my" ریکارڈ نہیں ہوتا — کسی ملازم کا نام یا کوڈ بتائیں۔'))],
+        blocks: [B.p(pick(ctx.lang, 'HR view me "my" record nahi hota — kisi employee ka naam ya code bata dein (sab ' + (root.HRStore.allEmployees ? root.HRStore.allEmployees().length : 30) + ' employees accessible hain).', 'HR view me "my" record nahi hota — kisi employee ka naam ya code bata dein (sab ' + (root.HRStore.allEmployees ? root.HRStore.allEmployees().length : 30) + ' employees accessible hain).', 'HR ویو میں "my" ریکارڈ نہیں ہوتا — کسی ملازم کا نام یا کوڈ بتائیں۔'))],
         sources: []
       };
     }
@@ -444,7 +552,7 @@
     handlers: H,
     pick: pick, src: src, hrBlock: hrBlock, V: V,
     empRef: empRef, empMeta: empMeta, askWhichEmployee: askWhichEmployee, deniedBlock: deniedBlock,
-    ambiguousBlock: ambiguousBlock, managerOwnBlock: managerOwnBlock, unknownEmployeeBlock: unknownEmployeeBlock, needEmp: needEmp, makeReply: makeReply,
+    ambiguousBlock: ambiguousBlock, managerOwnBlock: managerOwnBlock, unknownEmployeeBlock: unknownEmployeeBlock, profileOnlyBlock: profileOnlyBlock, joiningMissingBlock: joiningMissingBlock, needEmp: needEmp, makeReply: makeReply,
     detectStoreMention: detectStoreMention, detectEmployeeCode: detectEmployeeCode,
     matchEmployeeInText: matchEmployeeInText, pickPeriod: pickPeriod, buildContext: buildContext,
     LAST_EMP_INTENTS: LAST_EMP_INTENTS,

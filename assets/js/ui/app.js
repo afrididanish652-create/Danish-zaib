@@ -66,7 +66,21 @@
   function defaultQuickActions() {
     var s = state.session;
     if (!s) return [];
-    var first = (HRStore.accessibleEmployees(s, CONFIG.demo.period)[0] || {}).name || 'Abdul Jabbar';
+    var team = HRStore.accessibleEmployees(s, CONFIG.demo.period);
+    var demoEmp = team.find(function (e) { return HRStore.attendanceFor(e.code, CONFIG.demo.prevPeriod).length > 0; });
+    if (!demoEmp && team.length) {
+      // Master-based team (attendance/payroll not loaded) — profile-first quick actions
+      var pickE = team[0];
+      return [
+        { label: 'Team list', q: 'meri team dikhao' },
+        { label: 'Employee profile', q: pickE.name + ' ka profile dikhao' },
+        { label: 'Leave policy', q: 'leave policy kya hai' },
+        { label: 'Late policy', q: 'late coming policy kya hai' },
+        { label: 'PF/CF eligibility', q: 'PF/CF loan ki eligibility kya hai' },
+        { label: 'Old vs current policy', q: 'old policy kya thi' }
+      ];
+    }
+    var first = (demoEmp || team[0] || {}).name || 'Abdul Jabbar';
     var list = [
       { label: 'Team attendance issues', q: 'mere store mein kis employee ki attendance issue hai' },
       { label: 'Salary explain', q: first + ' ki salary kam kyun ayi' },
@@ -110,18 +124,20 @@
       btn.innerHTML = '<span class="team-dot"></span><span><span class="team-item-name">' + esc(e.name) + '</span><br><span class="team-item-sub">' + esc(e.designation) + '</span></span>';
       btn.title = 'Ask about ' + e.name;
       btn.addEventListener('click', function () {
-        sendUserMessage(e.name + ' ki attendance detail dikhao');
+        if (e.masterOnly) sendUserMessage(e.code + ' ka profile dikhao');
+        else sendUserMessage(e.name + ' ki attendance detail dikhao');
         closeSidebar();
       });
       teamEl.appendChild(btn);
     });
 
     // quick buttons
+    var demoInTeam = list.find(function (e) { return HRStore.attendanceFor(e.code, CONFIG.demo.prevPeriod).length > 0; });
     var qEl = $('#sidebarQuick');
     qEl.innerHTML = '';
     [
       { label: 'Attendance issues', q: 'mere store mein kis employee ki attendance issue hai' },
-      { label: 'Salary explain', q: (list[0] ? list[0].name : 'Abdul Jabbar') + ' ki salary kam kyun ayi' },
+      { label: 'Salary explain', q: (demoInTeam ? demoInTeam.name : (list[0] ? list[0].name : 'Abdul Jabbar')) + (demoInTeam ? ' ki salary kam kyun ayi' : ' ka profile dikhao') },
       { label: 'Leave policy', q: 'leave policy kya hai' },
       { label: 'Weekly off policy', q: 'weekly off payment policy kya hai' },
       { label: 'PF/CF & advance', q: 'PF/CF loan ki eligibility kya hai' },

@@ -5,6 +5,7 @@ const files = [
   '../assets/js/data/policy-data.js',
   '../assets/js/data/config.js',
   '../assets/js/data/dummy-data.js',
+  '../assets/js/data/master-data.js',
   '../assets/js/engine/calc.js',
   '../assets/js/engine/store.js',
   '../assets/js/engine/nlu.js',
@@ -65,7 +66,7 @@ check('auth wrong password fails', STORE.authenticate('M001', 'wrong') === null)
   check('M003 Nov cannot access Packages staff', !STORE.canAccessEmployee(m3, 'E-104091-01', '2026-11'));
   check('M003 Dec cannot access 104115 staff', !STORE.canAccessEmployee(m3, 'E-115-XX', '2026-12') && !STORE.canAccessEmployee(m3, 'E-104115-01', '2026-12'));
   check('M006 (new store) 0 team', STORE.accessibleEmployees(m6, '2026-12').length === 0);
-  check('HR sees all 30', STORE.accessibleEmployees(hr, '2026-12').length === 30, STORE.accessibleEmployees(hr, '2026-12').length);
+  check('HR sees all employees (30 demo + 665 master = 695)', STORE.accessibleEmployees(hr, '2026-12').length === 695, STORE.accessibleEmployees(hr, '2026-12').length);
   check('M004 ASM sees 2 stores', STORE.accessibleStores(m4, '2026-12').length === 2);
 }
 
@@ -220,7 +221,9 @@ check('auth wrong password fails', STORE.authenticate('M001', 'wrong') === null)
   const r3 = ask(m1, HR.makeState(), 'میری ٹیم میں کون کون ہے؟');
   check('Urdu: team list', r3.meta.intent === 'team_list' && r3.meta.lang === 'ur', r3._text.slice(0, 80));
   const r4 = ask(hr, HR.makeState(), 'عبدالجبار کی تنخواہ کم کیوں آئی؟');
-  check('Urdu HR: Abdul Jabbar deduction', r4.employee === 'E-104053-01' && /تنخواہ/.test(r4._text), r4._text.slice(0, 120));
+  check('Urdu HR: Abdul Jabbar ambiguous (3 in dataset) -> disambiguation list', /ایک سے زیادہ|کس ملازم/.test(r4._text) && /E-104053-01/.test(r4._text), r4._text.slice(0, 160));
+  const r4b = ask(hr, HR.makeState(), 'E-104053-01 ki tanxwa kam kyun ayi');
+  check('HR follow-up with demo code: Abdul Jabbar deduction', r4b.employee === 'E-104053-01' && /salary breakdown|51,920/.test(r4b._text), r4b._text.slice(0, 120));
   const r5 = ask(m1, HR.makeState(), 'سالانہ چھٹیاں کتنی ہیں؟');
   check('Urdu: leave policy', r5.meta.lang === 'ur' && /12/.test(r5._text) && (r5.meta.intent === 'leave_policy' || r5.meta.intent === 'leave_balance'), r5._text.slice(0, 100));
   const r6 = ask(m1, HR.makeState(), 'سلام');
@@ -318,6 +321,41 @@ check('auth wrong password fails', STORE.authenticate('M001', 'wrong') === null)
   check('attendance analysis flags absent + missing punch', /Absent days: 1/.test(attText) && /Missing punches: 1/.test(attText));
   const pasteBlocks = Doc.handlePaste(ctx, 'Employee,Basic,Gross,Net\nA,1000,1000,900');
   check('paste handler works', pasteBlocks.blocks.length > 0);
+
+  /* ---------- Employee Master (real data layer) ---------- */
+  {
+    const MD = globalThis.MASTER_DATA;
+    check('master: 665 employees', MD.employees.length === 665, MD.employees.length);
+    check('master: 62 stores', MD.stores.length === 62, MD.stores.length);
+    check('master: 61 store-manager logins', MD.managers.length === 61, MD.managers.length);
+    check('master: all codes unique', new Set(MD.employees.map(e => e.code)).size === 665);
+    const sm = STORE.authenticate('000008860', 'demo1234');
+    check('master login: SM 104053 works', !!sm && sm.name === 'Mr. Muhammad Muzzamal' && sm.role === 'manager');
+    check('master login: wrong password fails', STORE.authenticate('000008860', 'nope') === null);
+    check('master login: non-manager employee code rejected', STORE.authenticate('000031429', 'demo1234') === null);
+    const team = STORE.accessibleEmployees(sm, '2026-12');
+    check('master team: SM 104053 sees 13 employees', team.length === 13, team.length);
+    check('master team: profile-only flag set', team.every(e => e.masterOnly === true));
+    check('master team: store 104053 has real Abdul Jabbar', team.some(e => e.code === '000040131' && e.name === 'Abdul Jabbar'));
+    check('master: cannot see other store (101006 Qayyum)', !STORE.canAccessEmployee(sm, '000029528', '2026-12'));
+    const r = ask(sm, HR.makeState(), 'meri team dikhao');
+    check('master team_list works', r.meta.intent === 'team_list' && /13 employees/.test(r._text));
+    const rp = ask(sm, HR.makeState(), '000040131 ka profile dikhao');
+    check('master profile from Employee Master', rp.meta.intent === 'employee_profile' && /Abdul Jabbar/.test(rp._text) && /01 Nov 2025/.test(rp._text));
+    const ra = ask(sm, HR.makeState(), '000040131 ki attendance detail dikhao');
+    check('master attendance -> honest not-loaded (no guessing)', /load nahi|guess nahi/.test(ra._text) && /HR representative/.test(ra._text), ra._text.slice(0, 140));
+    const rl = ask(sm, HR.makeState(), 'Ali Akbar ki leave balance batao');
+    check('master leave -> honest not-loaded', /load nahi/.test(rl._text), rl._text.slice(0, 140));
+    const ri = ask(sm, HR.makeState(), 'mere store mein kis employee ki attendance issue hai');
+    check('master team attendance issues -> honest not-loaded', /attendance record load nahi|record load nahi/.test(ri._text), ri._text.slice(0, 140));
+    const ru = ask(sm, HR.makeState(), 'Sabir Khan ki attendance dikhao');
+    check('master unknown name -> asks which employee (no false match)', /nahi mila/.test(ru._text) && !/attendance summary/.test(ru._text), ru._text.slice(0, 120));
+    // demo login M001 still sees rich demo team
+    const m1team = STORE.accessibleEmployees(m1, '2026-12');
+    check('demo M001 team unchanged (8)', m1team.length === 8, m1team.length);
+    const m1att = ask(m1, HR.makeState(), 'Abdul Jabbar ki attendance detail dikhao');
+    check('demo M001 rich attendance still works', m1att.employee === 'E-104053-01' && /Late occurrences/.test(m1att._text));
+  }
 
   console.log('\n================ ASSERTION RESULTS ================');
   console.log('PASS:', pass, ' FAIL:', fail);

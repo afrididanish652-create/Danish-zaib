@@ -1,0 +1,666 @@
+sr_no,hrbp,cluster,location_id,location_name,employee_code,name,status,designation,grade,joining_date,department
+1,Danish Zaib,Gold,101006,Defence WH,000006647,Mohammed Zanoor,Permanent,Sales Associate Footwear,SAF,20-Mar-2014,Stylo Retial
+2,Danish Zaib,Gold,101006,Defence WH,000040368,Shafqat Ali,Permanent,Sales Associate Footwear,SAF,1-Dec-2025,Stylo Retial
+3,Danish Zaib,Gold,101006,Defence WH,000040692,Mr. Muhammad Yasir Ilyas,Permanent,Stock Controller,SC,14-Dec-2025,Stylo Retial
+4,Danish Zaib,Gold,101006,Defence WH,000040939,Anwaar Mehboob,Permanent,Stock Controller,SC,14-Jan-2026,Stylo Retial
+5,Danish Zaib,Gold,101006,Defence WH,000034074,Shahzad Nawaz,Permanent,Sales Associate Non Footwear,SANF,10-Jun-2024,Stylo Retial
+6,Danish Zaib,Gold,101006,Defence WH,000034960,Ali Idrees,Permanent,Sales Associate Non Footwear,SANF,4-Oct-2024,Stylo Retial
+7,Danish Zaib,Gold,101006,Defence WH,000000837,Javaidlqbal Jewan,Permanent,Sales Associate Non Footwear,SANF,10-Sep-2007,Stylo Retial
+8,Danish Zaib,Gold,101006,Defence WH,000029528,Muhammad Qayyum,Permanent,Store Manager,M2,12-Aug-2023,Stylo Retial
+9,Danish Zaib,Gold,101006,Defence WH,000029980,Junaid Ali,Permanent,Retail Coordinator,RC,,Stylo Retial
+10,Danish Zaib,Gold,101006,Defence WH,000033770,Ameer Hamza,Trainee,Imam Masjid,G2,16-May-2024,Stylo Retial
+11,Danish Zaib,Gold,101006,Defence WH,000040812,Attiyab Javaid,Permanent,Gallery In-Charge,G1,7-Jan-2026,Stylo Retial
+12,Danish Zaib,Gold,101006,Defence WH,000044836,Hafeez Ullah,Permanent,Stock Controller,SC,19-Oct-2026,Stylo Retial
+13,Danish Zaib,Gold,101006,Defence WH,000011771,Faraz Afzal,Permanent,Sales Associate Footwear,SAF,9-Aug-2018,Stylo Retial
+14,Danish Zaib,Gold,101006,Defence WH,000012923,Hafiz Jeewan Sultan,Permanent,Stock Controller,SC,12-Jan-2020,Stylo Retial
+15,Danish Zaib,Gold,101006,Defence WH,000044969,Tehseen Zahar,Permanent,Sales Associate Non Footwear,SANF,2-Nov-2026,Stylo Retial
+16,Danish Zaib,Gold,101006,Defence WH,000044998,Alishba,Permanent,Sales Associate Non Footwear,SANF,6-Nov-2026,Stylo Retial
+26,Danish Zaib,Gold,101010,Gujrat WH,000008764,Atif Ali,Permanent,Sales Associate Footwear,SAF,1-Oct-2015,Stylo Retial
+27,Danish Zaib,Gold,101010,Gujrat WH,000010502,Sheryar Shahid,Permanent,Sales Associate Footwear,SAF,1-Feb-2017,Stylo Retial
+28,Danish Zaib,Gold,101010,Gujrat WH,000024118,Nadeem Arif,Permanent,Sales Associate Non Footwear,SANF,2-Jul-2022,Stylo Retial
+29,Danish Zaib,Gold,101010,Gujrat WH,000008427,Tahir Waqar,Permanent,Retail Coordinator,RC,10-Feb-2015,Stylo Retial
+30,Danish Zaib,Gold,101010,Gujrat WH,000002531,Pervaiz Ahmad Nazeer,Permanent,Store Manager,M2,1-Jan-2011,Stylo Retial
+31,Danish Zaib,Gold,101010,Gujrat WH,000038949,Muhammad Faizan,Permanent,Sales Associate Footwear,SAF,14-Jun-2025,Stylo Retial
+32,Danish Zaib,Gold,101010,Gujrat WH,000000713,Zaki Abbas Bashir,Permanent,Sales Associate Footwear,SAF,21-Oct-2005,Stylo Retial
+33,Danish Zaib,Gold,101010,Gujrat WH,000043154,Shoaib Akhtar,Permanent,Stock Controller,SC,18-May-2026,Stylo Retial
+34,Danish Zaib,Gold,101010,Gujrat WH,000034255,Abdullah,Permanent,Sales Associate Non Footwear,SANF,7-Aug-2024,Stylo Retial
+35,Danish Zaib,Gold,101010,Gujrat WH,000035938,Abdul Rehman,Permanent,Retail Coordinator,RC,19-Dec-2024,Stylo Retial
+36,Danish Zaib,Gold,101010,Gujrat WH,000036691,Muhammad Hassain Shahid,Permanent,Gallery In-Charge,G1,10-Feb-2025,Stylo Retial
+37,Danish Zaib,Gold,101010,Gujrat WH,000044097,Bilal Iftikhar,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+38,Danish Zaib,Gold,101010,Gujrat WH,000044260,Arslan Javed,Permanent,Stock Controller,SC,8-Sep-2026,Stylo Retial
+122,Danish Zaib,Bronze,101022,Sahiwal WH,000025782,Muhammad Husnain,Permanent,Sales Associate Footwear,SAF,11-Nov-2022,Stylo Retial
+123,Danish Zaib,Bronze,101022,Sahiwal WH,000031259,Ali Raza,Permanent,Sales Associate Non Footwear,SANF,5-Jan-2024,Stylo Retial
+124,Danish Zaib,Bronze,101022,Sahiwal WH,000038646,Zeeshan,Permanent,Stock Controller,SC,1-May-2025,Stylo Retial
+125,Danish Zaib,Bronze,101022,Sahiwal WH,000034039,Abdul Rehman,Permanent,Sales Associate Footwear,SAF,1-Jun-2024,Stylo Retial
+126,Danish Zaib,Bronze,101022,Sahiwal WH,000037408,Raban Ali,Permanent,Sales Associate Non Footwear,SANF,14-Apr-2025,Stylo Retial
+127,Danish Zaib,Bronze,101022,Sahiwal WH,000041425,Mr. Muhammad Shahzad,Permanent,Stock Controller,SC,11-Feb-2026,Stylo Retial
+128,Danish Zaib,Bronze,101022,Sahiwal WH,000031962,Muhammad Atif,Trainee,Imam Masjid,G2,1-Mar-2024,Stylo Retial
+129,Danish Zaib,Bronze,101022,Sahiwal WH,000044858,Hassan Ali,Trainee,Stock Controller,SC,19-Oct-2026,Stylo Retial
+130,Danish Zaib,Bronze,101022,Sahiwal WH,000021887,Musharaf Amin,Permanent,Store Manager,M2,1-Dec-2021,Stylo Retial
+131,Danish Zaib,Gold,101024,Baghbanpra WH,000001004,Waqar Ali Ghulam,Permanent,Sales Associate Non Footwear,SANF,15-Aug-2007,Stylo Retial
+132,Danish Zaib,Gold,101024,Baghbanpra WH,000029799,Mr. Muhammad Qadeer,Permanent,Stock Controller,SC,1-Sep-2023,Stylo Retial
+133,Danish Zaib,Gold,101024,Baghbanpra WH,000030146,Mr. Muhammad Saqib Lodhi,Permanent,Sales Associate Non Footwear,SANF,9-Sep-2023,Stylo Retial
+134,Danish Zaib,Gold,101024,Baghbanpra WH,000013559,Asif Akhtar,Permanent,Store Manager,M2,9-Dec-2020,Stylo Retial
+135,Danish Zaib,Gold,101024,Baghbanpra WH,000029560,Shahroz Salah Ud Din,Permanent,Sales Associate Footwear,SAF,17-Aug-2023,Stylo Retial
+136,Danish Zaib,Gold,101024,Baghbanpra WH,000025471,Abdullah,Permanent,Sales Associate Footwear,SAF,19-Oct-2022,Stylo Retial
+137,Danish Zaib,Gold,101024,Baghbanpra WH,000040920,Mr. Muhammad Sadeem Baig,Permanent,Stock Controller,SC,12-Jan-2026,Stylo Retial
+138,Danish Zaib,Gold,101024,Baghbanpra WH,000042959,Ahmed Nadeem,Permanent,Stock Controller,SC,14-May-2026,Stylo Retial
+139,Danish Zaib,Gold,101024,Baghbanpra WH,000039450,Moghees Ahmad,Permanent,Gallery In-Charge,G1,1-Sep-2025,Stylo Retial
+140,Danish Zaib,Gold,101024,Baghbanpra WH,000003543,Aftab Ahmad,Permanent,Sales Associate Footwear,SAF,24-Jan-2012,Stylo Retial
+141,Danish Zaib,Gold,101024,Baghbanpra WH,000030247,Aman,Permanent,Sales Associate Footwear,SAF,10-Oct-2023,Stylo Retial
+142,Danish Zaib,Gold,101024,Baghbanpra WH,000044174,Ahsan Ali,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+143,Danish Zaib,Gold,101024,Baghbanpra WH,000044175,Muhammad Husnain Ramzan,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+144,Danish Zaib,Gold,101024,Baghbanpra WH,000033933,Kamran,Permanent,Retail Coordinator,RC,4-Jun-2024,Stylo Retial
+145,Danish Zaib,Gold,101024,Baghbanpra WH,000036445,Rauf Shabir,Permanent,Stock Controller,SC,4-Jan-2025,Stylo Retial
+146,Danish Zaib,Gold,101024,Baghbanpra WH,000038540,Hafiz Babar Ali,Permanent,Sales Associate Non Footwear,SANF,19-Apr-2025,Stylo Retial
+147,Danish Zaib,Silver,101027,Fortress WH,000036582,Adnan Ahmed,Permanent,Sales Associate Footwear,SAF,1-Feb-2025,Stylo Retial
+148,Danish Zaib,Silver,101027,Fortress WH,000006937,Mirza Bilawal Baig,Permanent,Store Manager,M2,1-Jun-2014,Stylo Retial
+149,Danish Zaib,Silver,101027,Fortress WH,000042882,Muhammad Haseeb,Permanent,Stock Controller,SC,1-Apr-2026,Stylo Retial
+150,Danish Zaib,Silver,101027,Fortress WH,000008573,Rizwan Maqbool,Permanent,Sales Associate Footwear,SAF,8-Jun-2015,Stylo Retial
+151,Danish Zaib,Silver,101027,Fortress WH,000036700,Mr. Muhammad Saim,Permanent,Sales Associate Non Footwear,SANF,7-Feb-2025,Stylo Retial
+152,Danish Zaib,Silver,101027,Fortress WH,000034299,Umair Rafiq,Permanent,Retail Coordinator,RC,3-Aug-2024,Stylo Retial
+153,Danish Zaib,Silver,101027,Fortress WH,000038814,Muhammad Ameen Khan,Trainee,Imam Masjid,G2,13-May-2025,Stylo Retial
+154,Danish Zaib,Silver,101027,Fortress WH,000038954,Muhammad Haseeb,Permanent,Sales Associate Non Footwear,SANF,16-Jun-2025,Stylo Retial
+155,Danish Zaib,Silver,101027,Fortress WH,000044690,Abdullah,Permanent,Stock Controller,SC,1-Oct-2026,Stylo Retial
+156,Danish Zaib,Silver,101027,Fortress WH,000029897,Muhammad,Permanent,Sales Associate Footwear,SAF,6-Sep-2023,Stylo Retial
+185,Danish Zaib,Silver,101029,Okara WH,000036722,Toseef Ahmad,Permanent,Sales Associate Non Footwear,SANF,8-Feb-2025,Stylo Retial
+186,Danish Zaib,Silver,101029,Okara WH,000041008,Zahid Fareed,Permanent,Stock Controller,SC,20-Jan-2026,Stylo Retial
+187,Danish Zaib,Silver,101029,Okara WH,000026396,Muhammad Abubakar,Permanent,Store Manager,M2,19-Jan-2023,Stylo Retial
+188,Danish Zaib,Silver,101029,Okara WH,000022446,Adeel Pervaiz,Permanent,Stock Controller,SC,19-Jan-2022,Stylo Retial
+189,Danish Zaib,Silver,101029,Okara WH,000010816,Rizwan Akram,Permanent,Sales Associate Non Footwear,SANF,1-Jul-2017,Stylo Retial
+190,Danish Zaib,Silver,101029,Okara WH,000031256,Hafiz Bilal Younas,Permanent,Sales Associate Footwear,SAF,5-Jan-2024,Stylo Retial
+191,Danish Zaib,Silver,101029,Okara WH,000010435,Ali Raza,Permanent,Retail Coordinator,RC,1-Sep-2016,Stylo Retial
+192,Danish Zaib,Silver,101029,Okara WH,000040773,Muhammad Bilal,Permanent,Gallery In-Charge,G1,1-Jan-2026,Stylo Retial
+193,Danish Zaib,Silver,101029,Okara WH,000040342,Mr. Muhammad Matloob,Permanent,Sales Associate Footwear,SAF,2-Dec-2025,Stylo Retial
+194,Danish Zaib,Silver,101029,Okara WH,000021003,Alyan Ahsan Farid,Permanent,Sales Associate Footwear,SAF,16-Sep-2021,Stylo Retial
+195,Danish Zaib,Silver,101029,Okara WH,000045434,Muhammad Nauman,Trainee,Imam Masjid,G2,18-Nov-2026,Stylo Retial
+236,Danish Zaib,Gold,101035,Kharian WH,000008018,Abdul-ul-Rehman,Permanent,Sales Associate Footwear,SAF,1-Feb-2015,Stylo Retial
+237,Danish Zaib,Gold,101035,Kharian WH,000023758,Syed Waqas Ali Shah,Permanent,Sales Associate Footwear,SAF,4-Jun-2022,Stylo Retial
+238,Danish Zaib,Gold,101035,Kharian WH,000002439,Abid Ashfag,Permanent,Store Manager,M2,22-Dec-2010,Stylo Retial
+239,Danish Zaib,Gold,101035,Kharian WH,000035706,Mr. Muhammad Zaryab Bhatti,Permanent,Sales Associate Non Footwear,SANF,3-Dec-2024,Stylo Retial
+240,Danish Zaib,Gold,101035,Kharian WH,000022558,Muhammad Afaq,Permanent,Retail Coordinator,RC,1-Feb-2022,Stylo Retial
+241,Danish Zaib,Gold,101035,Kharian WH,000040691,Muhammad Usman Toheed,Permanent,Stock Controller,SC,18-Dec-2025,Stylo Retial
+242,Danish Zaib,Gold,101035,Kharian WH,000041244,Mr. Muhammad Raheel Choudhary,Permanent,Sales Associate Non Footwear,SANF,3-Feb-2026,Stylo Retial
+243,Danish Zaib,Gold,101035,Kharian WH,000039252,Karamat Subhani,Permanent,Sales Associate Footwear,SAF,20-Aug-2025,Stylo Retial
+244,Danish Zaib,Gold,101035,Kharian WH,000033490,Hassan Raza,Permanent,Sales Associate Footwear,SAF,4-May-2024,Stylo Retial
+245,Danish Zaib,Gold,101035,Kharian WH,000036846,Ahmad Raza,Permanent,Gallery In-Charge,G1,13-Feb-2025,Stylo Retial
+246,Danish Zaib,Gold,101035,Kharian WH,000043456,Sharjeel Ahmed,Permanent,Stock Controller,SC,18-Jul-2026,Stylo Retial
+247,Danish Zaib,Gold,101035,Kharian WH,000025464,Mr. Muhammad Shahzaib,Permanent,Sales Associate Non Footwear,SANF,20-Oct-2022,Stylo Retial
+248,Danish Zaib,Gold,101035,Kharian WH,000044833,Ali Hamza,Permanent,Stock Controller,SC,18-Oct-2026,Stylo Retial
+269,Danish Zaib,Bronze,101038,Mandi Bhd WH,000036544,Asad Ullah,Permanent,Stock Controller,SC,1-Feb-2025,Stylo Retial
+270,Danish Zaib,Bronze,101038,Mandi Bhd WH,000042978,Jahanzaib Saleem Akhter,Permanent,Stock Controller,SC,16-May-2026,Stylo Retial
+271,Danish Zaib,Bronze,101038,Mandi Bhd WH,000034040,Kashif Arshad,Permanent,Sales Associate Non Footwear,SANF,4-Jun-2024,Stylo Retial
+272,Danish Zaib,Bronze,101038,Mandi Bhd WH,000001829,Safdar Hussain Boota,Permanent,Store Manager,M2,1-Jan-2010,Stylo Retial
+273,Danish Zaib,Bronze,101038,Mandi Bhd WH,000002328,Asad Bilal Iqbal,Permanent,Sales Associate Footwear,SAF,18-Sep-2010,Stylo Retial
+274,Danish Zaib,Bronze,101038,Mandi Bhd WH,000043460,Khawaja Muhammad Sufyan,Permanent,Sales Associate Footwear,SAF,20-Jul-2026,Stylo Retial
+275,Danish Zaib,Bronze,101038,Mandi Bhd WH,000044075,Aurang Zaib,Permanent,Sales Associate Non Footwear,SANF,1-Sep-2026,Stylo Retial
+276,Danish Zaib,Bronze,101038,Mandi Bhd WH,000035551,Muhammad Ali,Permanent,Sales Associate Footwear,SAF,13-Nov-2024,Stylo Retial
+405,Danish Zaib,Bronze,101061,Joharabad WH,000004672,Tahir Mehmood Nawaz,Permanent,Sales Associate Footwear,SAF,1-Aug-2012,Stylo Retial
+406,Danish Zaib,Bronze,101061,Joharabad WH,000026349,Muhammad Shahzad,Permanent,Sales Associate Footwear,SAF,14-Jan-2023,Stylo Retial
+407,Danish Zaib,Bronze,101061,Joharabad WH,000030538,Muhammad Atique,Permanent,Sales Associate Non Footwear,SANF,1-Nov-2023,Stylo Retial
+408,Danish Zaib,Bronze,101061,Joharabad WH,000000839,Majeed Sultan Riasat,Permanent,Store Manager,M2,1-Oct-2008,Stylo Retial
+409,Danish Zaib,Bronze,101061,Joharabad WH,000003637,Sana Ullah,Permanent,Stock Controller,SC,17-Feb-2012,Stylo Retial
+410,Danish Zaib,Bronze,101061,Joharabad WH,000040822,Muhammad Bilal,Permanent,Sales Associate Non Footwear,SANF,7-Jan-2026,Stylo Retial
+624,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000036792,Asim Asif,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2025,Stylo Retial
+625,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000002047,Mr. Muhammad Raheel,Permanent,Stock Controller,SC,5-Apr-2010,Stylo Retial
+626,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000011346,Mr. Muhammad Waleed,Permanent,Store Manager,M2,1-Apr-2018,Stylo Retial
+627,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000012768,Asad Ali,Permanent,Sales Associate Footwear,SAF,2-Dec-2019,Stylo Retial
+628,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000044107,Muhammad Ahmad,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+629,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000032065,Zubair Ali,Permanent,Sales Associate Footwear,SAF,10-Mar-2024,Stylo Retial
+630,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH,000033772,Muhammad Hamid,Trainee,Imam Masjid,G2,10-May-2024,Stylo Retial
+631,Danish Zaib,Bronze,101109,Sadar Cant Lahore WH SadarCantIahoreWH,000034306,Mr. Muhammad Waleed Jabbar Mr. Muhammad Waleedlabbar,Permanent,Sales Associate Footwear,SAF,1-Aug-2024,Stylo Retial
+632,Danish Zaib,Diamond,101110,Jehlum 2 WH,000010876,Abrar Ali,Permanent,Retail Coordinator,RC,1-Aug-2017,Stylo Retial
+633,Danish Zaib,Diamond,101110,Jehlum 2 WH,000022846,Munawar Hussain,Permanent,Sales Associate Non Footwear,SANF,19-Feb-2022,Stylo Retial
+634,Danish Zaib,Diamond,101110,Jehlum 2 WH,000002041,Waqas Aslam,Permanent,Store Manager,M2,16-May-2009,Stylo Retial
+635,Danish Zaib,Diamond,101110,Jehlum 2 WH,000002644,Mirza Rizwan,Permanent,Retail Coordinator,RC,19-Feb-2011,Stylo Retial
+636,Danish Zaib,Diamond,101110,Jehlum 2 WH,000034277,Nasir Rauf,Permanent,Sales Associate Non Footwear,SANF,7-Aug-2024,Stylo Retial
+637,Danish Zaib,Diamond,101110,Jehlum 2 WH,000039808,Noman Raza,Permanent,Stock Controller,SC,8-Oct-2025,Stylo Retial
+638,Danish Zaib,Diamond,101110,Jehlum 2 WH,000041390,Rabail Fatima,Permanent,Sales Associate Non Footwear,SANF,22-Feb-2026,Stylo Retial
+639,Danish Zaib,Diamond,101110,Jehlum 2 WH,000039665,Ahsaan Khadim,Permanent,Sales Associate Footwear,SAF,16-Sep-2025,Stylo Retial
+640,Danish Zaib,Diamond,101110,Jehlum 2 WH,000039666,Hussnain Ali,Permanent,Sales Associate Footwear,SAF,15-Sep-2025,Stylo Retial
+641,Danish Zaib,Diamond,101110,Jehlum 2 WH,000039988,Aqdus Shah Mir Abbasi,Permanent,Gallery In-Charge,G1,18-Oct-2025,Stylo Retial
+642,Danish Zaib,Diamond,101110,Jehlum 2 WH,000042677,Mr. Touqeer Anjum Nazir,Permanent,Stock Controller,SC,7-Mar-2026,Stylo Retial
+643,Danish Zaib,Diamond,101110,Jehlum 2 WH,000042963,Shahida Gulzar,Permanent,Sales Associate Non Footwear,SANF,14-May-2026,Stylo Retial
+644,Danish Zaib,Diamond,101110,Jehlum 2 WH,000013267,Qasim Ali,Permanent,Sales Associate Footwear,SAF,17-Nov-2020,Stylo Retial
+645,Danish Zaib,Diamond,101110,Jehlum 2 WH,000043420,Sohail Raza,Permanent,Stock Controller,SC,15-Jul-2026,Stylo Retial
+646,Danish Zaib,Diamond,101110,Jehlum 2 WH,000043426,Wajahat Amin Lone,Permanent,Stock Controller,SC,17-Jul-2026,Stylo Retial
+647,Danish Zaib,Diamond,101110,Jehlum 2 WH,000021724,Muhammad Bilal,Permanent,Sales Associate Non Footwear,SANF,1-Nov-2021,Stylo Retial
+648,Danish Zaib,Diamond,101110,Jehlum 2 WH,000044790,Raja Hassan,Permanent,Stock Controller,SC,16-Oct-2026,Stylo Retial
+755,Danish Zaib,Gold,101122,Okara 3 WH,000001119,Muhammad Imtiaz Ashraf,Permanent,Retail Coordinator,RC,1-Mar-2009,Stylo Retial
+756,Danish Zaib,Gold,101122,Okara 3 WH,000021631,Mr. Muhammad Noman,Permanent,Sales Associate Non Footwear,SANF,9-Nov-2021,Stylo Retial
+757,Danish Zaib,Gold,101122,Okara 3 WH,000024481,Muhammad Ajmal,Permanent,Gallery In-Charge,G1,13-Aug-2022,Stylo Retial
+758,Danish Zaib,Gold,101122,Okara 3 WH,000025784,Mr. Muhammad Tayyab Bashir,Permanent,Sales Associate Footwear,SAF,14-Nov-2022,Stylo Retial
+759,Danish Zaib,Gold,101122,Okara 3 WH,000014100,Talha Hameed,Permanent,Retail Coordinator,RC,14-Jun-2021,Stylo Retial
+760,Danish Zaib,Gold,101122,Okara 3 WH,000039964,Abdul Wahab,Permanent,Sales Associate Non Footwear,SANF,13-Oct-2025,Stylo Retial
+761,Danish Zaib,Gold,101122,Okara 3 WH,000001127,Waseem Blouch Khan,Permanent,Sales Associate Footwear,SAF,9-Feb-2009,Stylo Retial
+762,Danish Zaib,Gold,101122,Okara 3 WH,000040772,Shahbaz Ali,Permanent,Stock Controller,SC,1-Jan-2026,Stylo Retial
+763,Danish Zaib,Gold,101122,Okara 3 WH,000041070,Minaher Gull,Permanent,Sales Associate Non Footwear,SANF,2-Jan-2026,Stylo Retial
+764,Danish Zaib,Gold,101122,Okara 3 WH,000041096,Rabia Saeed,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2026,Stylo Retial
+765,Danish Zaib,Gold,101122,Okara 3 WH,000026704,Ahtisham Raza,Permanent,Sales Associate Footwear,SAF,19-Feb-2023,Stylo Retial
+766,Danish Zaib,Gold,101122,Okara 3 WH,000000911,Abdul Rehman Habib,Permanent,Store Manager,M2,13-Jul-2009,Stylo Retial
+767,Danish Zaib,Gold,101122,Okara 3 WH,000044752,Mudassar Hussain,Trainee,Stock Controller,SC,13-Oct-2026,Stylo Retial
+768,Danish Zaib,Gold,101122,Okara 3 WH,000031808,Muhammad Hammad,Permanent,Sales Associate Non Footwear,SANF,17-Feb-2024,Stylo Retial
+769,Danish Zaib,Gold,101122,Okara 3 WH,000023408,Arslan Liaqat,Permanent,Sales Associate Footwear,SAF,11-May-2022,Stylo Retial
+770,Danish Zaib,Gold,101122,Okara 3 WH,000031255,Muhammad Abdullah,Permanent,Stock Controller,SC,5-Jan-2024,Stylo Retial
+771,Danish Zaib,Silver,101124,Sargodha 3WH,000025891,Shahzaib Younis,Permanent,Gallery In-Charge,G1,3-Dec-2022,Stylo Retial
+772,Danish Zaib,Silver,101124,Sargodha 3 WH,000041378,Noor Fatima,Permanent,Sales Associate Non Footwear,SANF,21-Feb-2026,Stylo Retial
+773,Danish Zaib,Silver,101124,Sargodha3WH Sargodha 3 WH,000028379,Ahsan Khan,Permanent,Retail Coordinator,RC,6-Jun-2023,Stylo Retial
+774,Danish Zaib,Silver,101124,Sargodha 3 WH,000012901,Hassan Gulzar,Permanent,Store Manager,M2,13-Jan-2020,Stylo Retial
+775,Danish Zaib,Silver,101124,Sargodha 3 WH,000027793,Dawood Javed,Permanent,Stock Controller,SC,23-Mar-2023,Stylo Retial
+776,Danish Zaib,Silver,101124,Sargodha3WH,000012255,Mohsin Raza,Permanent,Sales Associate Non Footwear,SANF,4-May-2019,Stylo Retial
+777,Danish Zaib,Silver,101124,Sargodha 3 WH,000033012,Ehtisham Ishfaq,Permanent,Sales Associate Footwear,SAF,5-May-2024,Stylo Retial
+778,Danish Zaib,Silver,101124,Sargodha 3 WH,000035850,Habel Abid,Permanent,Stock Controller,SC,11-Dec-2024,Stylo Retial
+779,Danish Zaib,Silver,101124,Sargodha 3 WH,000038755,Farhad Feroz,Permanent,Sales Associate Non Footwear,SANF,16-May-2025,Stylo Retial
+780,Danish Zaib,Silver,101124,Sargodha3WH,000021957,Muhammad Shahzad,Permanent,Sales Associate Footwear,SAF,12-Dec-2021,Stylo Retial
+781,Danish Zaib,Silver,101124,Sargodha 3 WH,000025813,Rana Nasar Munir,Permanent,Sales Associate Footwear,SAF,18-Nov-2022,Stylo Retial
+782,Danish Zaib,Silver,101124,Sargodha 3 WH,000031598,Muhammad Waseem,Permanent,Sales Associate Non Footwear,SANF,3-Feb-2024,Stylo Retial
+783,Danish Zaib,Silver,101124,Sargodha 3 WH,000040228,Daniyal Ishaq,Permanent,Sales Associate Footwear,SAF,17-Nov-2025,Stylo Retial
+784,Danish Zaib,Silver,101124,Sargodha 3 WH,000044850,Iqra Shahid,Permanent,Sales Associate Non Footwear,SANF,21-Oct-2026,Stylo Retial
+872,Danish Zaib,Silver,101134,Sargodha 4 WH,000031949,Muhammad Zeeshan,Permanent,Sales Associate Footwear,SAF,1-Mar-2024,Stylo Retial
+873,Danish Zaib,Silver,101134,Sargodha4WH,000025118,Muhammad Usama,Permanent,Retail Coordinator,RC,2-Oct-2022,Stylo Retial
+874,Danish Zaib,Silver,101134,Sargodha 4 WH,000039791,Muhamamd Riaz,Permanent,Stock Controller,SC,1-Oct-2025,Stylo Retial
+875,Danish Zaib,Silver,101134,Sargodha 4 WH,000041178,Anees Ur Rehman,Trainee,Imam Masjid,G2,5-Feb-2026,Stylo Retial
+876,Danish Zaib,Silver,101134,Sargodha 4 WH,000001019,Nadeem Kazmi Sardar,Permanent,Store Manager,M2,24-Sep-2008,Stylo Retial
+877,Danish Zaib,Silver,101134,Sargodha 4WH,000005299,Mazhar Syed Irfan,Permanent,Sales Associate Footwear,SAF,18-Jun-2013,Stylo Retial
+878,Danish Zaib,Silver,101134,Sargodha 4 WH,000030544,Muhammad Hassan,Permanent,Sales Associate Non Footwear,SANF,2-Nov-2023,Stylo Retial
+879,Danish Zaib,Silver,101134,Sargodha 4 WH,000001025,Zaheer Ud Din,Permanent,Sales Associate Footwear,SAF,21-Aug-2007,Stylo Retial
+880,Danish Zaib,Silver,101134,Sargodha 4 WH,000010601,Sajjad Ahmad,Permanent,Sales Associate Non Footwear,SANF,16-May-2017,Stylo Retial
+881,Danish Zaib,Silver,101134,Sargodha 4 WH,000033008,Umair Rasheed,Permanent,Sales Associate Footwear,SAF,4-May-2024,Stylo Retial
+882,Danish Zaib,Silver,101134,Sargodha 4 WH,000040260,Abdul Rahman,Permanent,Gallery In-Charge,G1,6-Dec-2025,Stylo Retial
+883,Danish Zaib,Silver,101137,Chichawatni WH,000021551,Rashid Maqbool,Permanent,Sales Associate Non Footwear,SANF,1-Nov-2021,Stylo Retial
+884,Danish Zaib,Silver,101137,Chichawatni WH,000027826,Muhammad Zubair,Permanent,Sales Associate Non Footwear,SANF,23-Mar-2023,Stylo Retial
+885,Danish Zaib,Silver,101137,Chichawatni WH,000032713,Muhammad Danish,Permanent,Sales Associate Non Footwear,SANF,9-May-2024,Stylo Retial
+886,Danish Zaib,Silver,101137,Chichawatni WH,000035736,Irfan Zafar,Permanent,Stock Controller,SC,10-Dec-2024,Stylo Retial
+887,Danish Zaib,Silver,101137,Chichawatni WH,000026705,Ghazi Muhammad Ismail,Permanent,Sales Associate Footwear,SAF,18-Feb-2023,Stylo Retial
+888,Danish Zaib,Silver,101137,Chichawatni WH,000026881,Mr. Muhammad Nadeem Akram,Permanent,Sales Associate Footwear,SAF,15-Mar-2023,Stylo Retial
+889,Danish Zaib,Silver,101137,Chichawatni WH,000031374,Muhammad Bilal,Permanent,Sales Associate Footwear,SAF,15-Jan-2024,Stylo Retial
+890,Danish Zaib,Silver,101137,Chichawatni WH,000023156,Rao Usman Ali Khan,Permanent,Sales Associate Footwear,SAF,15-Mar-2022,Stylo Retial
+891,Danish Zaib,Silver,101137,Chichawatni WH,000004317,Mr. Naeem Akram,Permanent,Store Manager,M2,21-Jul-2012,Stylo Retial
+892,Danish Zaib,Silver,101137,Chichawatni WH,000024737,Abdul Rehman Ali,Permanent,Retail Coordinator,RC,1-Sep-2022,Stylo Retial
+893,Danish Zaib,Silver,101137,Chichawatni WH,000043348,Mehak Nazir,Permanent,Sales Associate Non Footwear,SANF,9-Jul-2026,Stylo Retial
+894,Danish Zaib,Silver,101137,Chichawatni WH,000043379,Farwa Eman,Permanent,Sales Associate Non Footwear,SANF,13-Jul-2026,Stylo Retial
+895,Danish Zaib,Silver,101137,Chichawatni WH,000044837,Fahad Rasheed,Permanent,Stock Controller,SC,20-Oct-2026,Stylo Retial
+896,Danish Zaib,Silver,101139,Wazirabad WH,000036366,Muhammad Arbaz,Permanent,Gallery In-Charge,G1,1-Jan-2025,Stylo Retial
+897,Danish Zaib,Silver,101139,Wazirabad WH,000010693,Ehtisham Ali,Permanent,Store Manager,M2,19-Apr-2017,Stylo Retial
+898,Danish Zaib,Silver,101139,Wazirabad WH,000012638,Sanam Iqbal,Permanent,Sales Associate Footwear,SAF,1-Nov-2019,Stylo Retial
+899,Danish Zaib,Silver,101139,Wazirabad WH,000023971,Umair Abid,Permanent,Sales Associate Footwear,SAF,18-Jun-2022,Stylo Retial
+900,Danish Zaib,Silver,101139,Wazirabad WH,000033637,Ahmed Sajjad,Permanent,Sales Associate Non Footwear,SANF,2-May-2024,Stylo Retial
+901,Danish Zaib,Silver,101139,Wazirabad WH,000033639,Suleman,Permanent,Sales Associate Footwear,SAF,2-May-2024,Stylo Retial
+902,Danish Zaib,Silver,101139,Wazirabad WH,000039258,Mr. Muhammad Awais,Permanent,Sales Associate Non Footwear,SANF,20-Aug-2025,Stylo Retial
+903,Danish Zaib,Silver,101139,Wazirabad WH,000040137,Ahtisham UI Haq,Permanent,Stock Controller,SC,13-Nov-2025,Stylo Retial
+904,Danish Zaib,Silver,101139,Wazirabad WH,000040903,Saim Sajid,Permanent,Stock Controller,SC,5-Jan-2026,Stylo Retial
+905,Danish Zaib,Silver,101139,Wazirabad WH,000041396,Muhammad Farhan,Permanent,Stock Controller,SC,16-Feb-2026,Stylo Retial
+906,Danish Zaib,Silver,101139,Wazirabad WH,000042349,Miss. Haney Malik,Permanent,Sales Associate Non Footwear,SANF,1-Mar-2026,Stylo Retial
+907,Danish Zaib,Silver,101139,Wazirabad WH,000044077,Muskan Jahangeer,Permanent,Sales Associate Non Footwear,SANF,2-Sep-2026,Stylo Retial
+908,Danish Zaib,Silver,101139,Wazirabad WH,000044693,Muhammad Usman,Permanent,Sales Associate Footwear,SAF,1-Oct-2026,Stylo Retial
+940,Danish Zaib,Diamond,101144,Stylo Packages WH,000011170,Ayaz Khan,Permanent,Stock Controller,SC,6-Feb-2018,Stylo Retial
+941,Danish Zaib,Diamond,101144,Stylo Packages WH,000011812,Mr. Muhammad Usman,Permanent,Sales Associate Footwear,SAF,1-Sep-2018,Stylo Retial
+942,Danish Zaib,Diamond,101144,Stylo Packages WH,000013181,Muhammad Ijaz,Permanent,Retail Coordinator,RC,14-Oct-2020,Stylo Retial
+943,Danish Zaib,Diamond,101144,Stylo Packages WH,000006966,Qamar Abbas,Permanent,Store Manager,M2,2-Jun-2014,Stylo Retial
+944,Danish Zaib,Diamond,101144,Stylo Packages WH,000023661,Abdullah,Permanent,Sales Associate Footwear,SAF,4-Jun-2022,Stylo Retial
+945,Danish Zaib,Diamond,101144,Stylo Packages WH,000034364,Zain Abbas,Permanent,Sales Associate Non Footwear,SANF,9-Aug-2024,Stylo Retial
+946,Danish Zaib,Diamond,101144,Stylo Packages WH,000000513,Abdul Sattar Rustam Abdul Sattar Rustam,Permanent,Gallery In-Charge,G1,17-Nov-2007,Stylo Retial
+947,Danish Zaib,Diamond,101144,Stylo Packages WH,000039908,Mehran,Permanent,Stock Controller,SC,9-Oct-2025,Stylo Retial
+948,Danish Zaib,Diamond,101144,Stylo Packages WH,000029800,Amanat Ali,Permanent,Sales Associate Footwear,SAF,1-Sep-2023,Stylo Retial
+949,Danish Zaib,Diamond,101144,Stylo Packages WH,000040050,Zain Mazhar,Permanent,Stock Controller,SC,1-Nov-2025,Stylo Retial
+950,Danish Zaib,Diamond,101144,Stylo Packages WH,000040904,Shahbaz Ali,Permanent,Stock Controller,SC,6-Jan-2026,Stylo Retial
+951,Danish Zaib,Diamond,101144,Stylo Packages WH,000043687,Muhammad Faizan,Permanent,Sales Associate Footwear,SAF,8-Aug-2026,Stylo Retial
+952,Danish Zaib,Diamond,101144,Stylo Packages WH,000030384,Kalim Ullah,Trainee,Imam Masjid,G2,11-Oct-2023,Stylo Retial
+953,Danish Zaib,Diamond,101144,Stylo Packages WH,000044788,Muhammad Subhan,Permanent,Stock Controller,SC,13-Oct-2026,Stylo Retial
+954,Danish Zaib,Diamond,101144,Stylo Packages WH,000031835,Abaid-Ur-Rehman,Permanent,Sales Associate Non Footwear,SANF,16-Feb-2024,Stylo Retial
+955,Danish Zaib,Diamond,101144,Stylo Packages WH,000024359,Hammad Saleem,Permanent,Sales Associate Footwear,SAF,1-Aug-2022,Stylo Retial
+956,Danish Zaib,Diamond,101144,Stylo Packages WH,000041280,Sadaqat Ali,Permanent,Sales Associate Footwear,SAF,17-Feb-2026,Stylo Retial
+957,Danish Zaib,Platinum,101145,MM Alam Road WH,000008750,Muhammad Irfan,Permanent,Store Manager,M2,,Stylo Retial
+958,Danish Zaib,Platinum,101145,MM Alam Road WH,000012430,Amir Ali Iqbal,Permanent,Sales Associate Footwear,SAF,1-Oct-2019,Stylo Retial
+959,Danish Zaib,Platinum,101145,MM Alam Road WH,000021692,Muhammad Ameer Ali,Permanent,Retail Coordinator,RC,1-Nov-2021,Stylo Retial
+960,Danish Zaib,Platinum,101145,MM Alam Road WH,000024997,Rehman Maqbool,Permanent,Sales Associate Footwear,SAF,18-Sep-2022,Stylo Retial
+961,Danish Zaib,Platinum,101145,MM Alam Road WH,000029361,Saeed Mustafa Hussain Gil,Permanent,Sales Associate Non Footwear,SANF,8-Aug-2023,Stylo Retial
+962,Danish Zaib,Platinum,101145,MM Alam Road WH,000029427,Talha Khalil,Permanent,Gallery In-Charge,G1,13-Aug-2023,Stylo Retial
+963,Danish Zaib,Platinum,101145,MM Alam Road WH,000030731,Imran Ali,Permanent,Retail Coordinator,RC,8-Nov-2023,Stylo Retial
+964,Danish Zaib,Platinum,101145,MM Alam Road WH,000035078,Hashir Rehan,Permanent,Sales Associate Footwear,SAF,16-Oct-2024,Stylo Retial
+965,Danish Zaib,Platinum,101145,MM Alam Road WH,000036793,Shoaib Rehman,Permanent,Stock Controller,SC,12-Feb-2025,Stylo Retial
+966,Danish Zaib,Platinum,101145,MM Alam Road WH,000038493,Shahzad Shabbir,Permanent,Sales Associate Footwear,SAF,12-Apr-2025,Stylo Retial
+967,Danish Zaib,Platinum,101145,MM Alam Road WH,000038632,Fahad Arshad,Permanent,Sales Associate Footwear,SAF,1-May-2025,Stylo Retial
+968,Danish Zaib,Platinum,101145,MM Alam Road WH,000040608,Ashan Shoukat,Permanent,Sales Associate Non Footwear,SANF,9-Dec-2025,Stylo Retial
+969,Danish Zaib,Platinum,101145,MM Alam Road WH,000040959,Mr. Muhammad Usman,Permanent,Stock Controller,SC,19-Jan-2026,Stylo Retial
+970,Danish Zaib,Platinum,101145,MM Alam Road WH,000043423,Raima Khan,Permanent,Sales Associate Non Footwear,SANF,12-Jul-2026,Stylo Retial
+971,Danish Zaib,Platinum,101145,MM Alam Road WH,000044859,Misbah Pervaiz,Permanent,Sales Associate Non Footwear,SANF,20-Oct-2026,Stylo Retial
+972,Danish Zaib,Platinum,101145,MM Alam Road WH,000045317,Hafiz Muaaz Nadeem,Trainee,Imam Masjid,G2,12-Nov-2026,Stylo Retial
+973,Danish Zaib,Platinum,101145,MMAlamRoadWH,000045318,Rida Fatima,Permanent,Sales Associate Non Footwear,SANF,8-Nov-2026,Stylo Retial
+1094,Danish Zaib,Bronze,101159,Chiniot,000032708,Muhammad Ahsan,Trainee,Imam Masjid,G2,20-Mar-2024,Stylo Retial
+1095,Danish Zaib,Bronze,101159,Chiniot,000025673,Muhammad Nouman,Permanent,Sales Associate Footwear,SAF,9-Nov-2022,Stylo Retial
+1096,Danish Zaib,Bronze,101159,Chiniot,000033019,Muhammad Arslan,Permanent,Sales Associate Non Footwear,SANF,1-May-2024,Stylo Retial
+1097,Danish Zaib,Bronze,101159,Chiniot,000038609,Muhammad Bilal,Permanent,Stock Controller,SC,5-May-2025,Stylo Retial
+1098,Danish Zaib,Bronze,101159,Chiniot,000025992,Faiz Ahmed,Permanent,Sales Associate Non Footwear,SANF,12-Dec-2022,Stylo Retial
+1099,Danish Zaib,Bronze,101159,Chiniot,000033018,Muhammad Gulraiz Naz,Permanent,Sales Associate Footwear,SAF,1-May-2024,Stylo Retial
+1100,Danish Zaib,Bronze,101159,Chiniot,000032153,Shahbaz Ali,Permanent,Sales Associate Non Footwear,SANF,5-Mar-2024,Stylo Retial
+1101,Danish Zaib,Bronze,101159,Chiniot,000040721,Muhammad Zain UL Abideen,Permanent,Stock Controller,SC,19-Dec-2025,Stylo Retial
+1102,Danish Zaib,Bronze,101159,Chiniot,000041137,Nadeem Shauqat,Permanent,Sales Associate Footwear,SAF,1-Feb-2026,Stylo Retial
+1103,Danish Zaib,Bronze,101159,Chiniot,000026093,Fahad Bin Irfan,Permanent,Store Manager,M2,10-Dec-2022,Stylo Retial
+1179,Danish Zaib,Bronze,101171,Dina Jehlum WH,000028344,Muhammad Arslan,Permanent,Sales Associate Footwear,SAF,26-May-2023,Stylo Retial
+1180,Danish Zaib,Bronze,101171,Dina Jehlum WH,000000955,Nafees Ur Rehman,Permanent,Store Manager,M2,16-Apr-2007,Stylo Retial
+1181,Danish Zaib,Bronze,101171,Dina Jehlum WH,000031359,Zarnain Ali,Permanent,Sales Associate Non Footwear,SANF,15-Jan-2024,Stylo Retial
+1182,Danish Zaib,Bronze,101171,Dina Jehlum WH,000039367,Hashim,Permanent,Stock Controller,SC,5-Sep-2025,Stylo Retial
+1183,Danish Zaib,Bronze,101171,Dina Jehlum WH,000011996,Shamoon Shabbir,Permanent,Sales Associate Footwear,SAF,1-Jan-2019,Stylo Retial
+1184,Danish Zaib,Bronze,101171,Dina Jehlum WH,000028345,Mirza Shahid Khursheed,Permanent,Sales Associate Non Footwear,SANF,26-May-2023,Stylo Retial
+1185,Danish Zaib,Bronze,101171,Dina Jehlum WH,000043378,Zain UI Hassan,Permanent,Stock Controller,SC,13-Jul-2026,Stylo Retial
+1321,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000030708,Muhammad Ahtisham,Permanent,Sales Associate Non Footwear,SANF,16-Nov-2023,Stylo Retial
+1322,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000025989,Matee Ullah,Permanent,Sales Associate Footwear,SAF,8-Dec-2022,Stylo Retial
+1323,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000030940,Aurang Zaib,Permanent,Stock Controller,SC,10-Dec-2023,Stylo Retial
+1324,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000041128,Sana Mukhtar,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2026,Stylo Retial
+1325,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000002514,Muhammad Shabbir Mumtaz,Permanent,Store Manager,M2,23-Dec-2010,Stylo Retial
+1326,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000008282,Arslan Khurram,Permanent,Sales Associate Footwear,SAF,1-Apr-2015,Stylo Retial
+1327,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000043605,Saima,Permanent,Sales Associate Non Footwear,SANF,1-Aug-2026,Stylo Retial
+1328,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000001027,Adnan Shehzad Latif,Permanent,Sales Associate Footwear,SAF,1-Nov-2012,Stylo Retial
+1329,Danish Zaib,Bronze,101192,Stylo Bhalwal WH,000036788,Azhar Abbas,Permanent,Sales Associate Non Footwear,SANF,17-Feb-2025,Stylo Retial
+1350,Danish Zaib,Bronze,101195,Pattoki WH,000021008,Salman Raza,Permanent,Sales Associate Footwear,SAF,16-Sep-2021,Stylo Retial
+1351,Danish Zaib,Bronze,101195,Pattoki WH,000025626,Syed Safdar Raza,Permanent,Sales Associate Footwear,SAF,8-Nov-2022,Stylo Retial
+1352,Danish Zaib,Bronze,101195,Pattoki WH,000019998,Aftab Ahmad,Permanent,Sales Associate Non Footwear,SANF,19-Jul-2021,Stylo Retial
+1353,Danish Zaib,Bronze,101195,Pattoki WH,000013923,Hamza Khalid,Permanent,Store Manager,M2,17-Mar-2021,Stylo Retial
+1354,Danish Zaib,Bronze,101195,Pattoki WH,000028461,Rehman Javed,Permanent,Sales Associate Footwear,SAF,14-Jun-2023,Stylo Retial
+1355,Danish Zaib,Bronze,101195,Pattoki WH,000040574,Ali Umar,Permanent,Sales Associate Non Footwear,SANF,3-Dec-2025,Stylo Retial
+1356,Danish Zaib,Bronze,101195,Pattoki WH,000040834,Abu Sufyan,Permanent,Stock Controller,SC,5-Jan-2026,Stylo Retial
+1357,Danish Zaib,Bronze,101195,Pattoki WH,000040835,Bilawal Ahmad,Permanent,Stock Controller,SC,5-Jan-2026,Stylo Retial
+1358,Danish Zaib,Bronze,101195,Pattoki WH,000041077,Sana Rasheed,Permanent,Sales Associate Non Footwear,SANF,2-Jan-2026,Stylo Retial
+1359,Danish Zaib,Bronze,101195,Pattoki WH,000041078,Shamim Arif,Permanent,Sales Associate Non Footwear,SANF,2-Jan-2026,Stylo Retial
+1360,Danish Zaib,Bronze,101195,Pattoki WH,000041144,Muhammad Kareem,Permanent,Sales Associate Non Footwear,SANF,9-Feb-2026,Stylo Retial
+1361,Danish Zaib,Bronze,101195,Pattoki WH,000043181,Zahid Mahmood,Trainee,Imam Masjid,G2,6-Jun-2026,Stylo Retial
+1383,Danish Zaib,Bronze,101199,Pattoki 2 WH,000014082,Mr. Muhammad Suleman,Permanent,Sales Associate Footwear,SAF,1-Jun-2021,Stylo Retial
+1384,Danish Zaib,Bronze,101199,Pattoki 2 WH,000019981,Maqsood Ahmed,Permanent,Sales Associate Footwear,SAF,12-Jul-2021,Stylo Retial
+1385,Danish Zaib,Bronze,101199,Pattoki 2 WH,000021208,Muzammal Hussain,Permanent,Sales Associate Non Footwear,SANF,2-Oct-2021,Stylo Retial
+1386,Danish Zaib,Bronze,101199,Pattoki 2 WH,000011101,Aqeel Ahmed,Permanent,Store Manager,M2,12-Jan-2018,Stylo Retial
+1387,Danish Zaib,Bronze,101199,Pattoki 2 WH,000033170,Mr. Muhammad Usman,Permanent,Sales Associate Non Footwear,SANF,1-May-2024,Stylo Retial
+1388,Danish Zaib,Bronze,101199,Pattoki 2 WH,000044565,Saqib,Permanent,Stock Controller,SC,16-Sep-2026,Stylo Retial
+1389,Danish Zaib,Bronze,101199,Pattoki 2 WH,000044832,Muhammad Hassan,Permanent,Stock Controller,SC,17-Oct-2026,Stylo Retial
+1390,Danish Zaib,Bronze,101199,Pattoki 2 WH,000045319,Sadaf Sidra,Permanent,Sales Associate Non Footwear,SANF,12-Nov-2026,Stylo Retial
+1391,Danish Zaib,Bronze,101199,Pattoki 2 WH,000045320,Laraib Kanwal Araibkanwal,Permanent,Sales Associate Non Footwear,SANF,12-Nov-2026,Stylo Retial
+1392,Danish Zaib,Bronze,101202,Kamalia WH,000012872,Muhammad Ishfaq,Permanent,Sales Associate Non Footwear,SANF,7-Jan-2020,Stylo Retial
+1393,Danish Zaib,Bronze,101202,Kamalia WH,000023526,Mr. Muhammad Suleman,Permanent,Sales Associate Footwear,SAF,19-May-2022,Stylo Retial
+1394,Danish Zaib,Bronze,101202,Kamalia WH,000013598,Mr. Muhammad Shan Siddique,Permanent,Store Manager,M2,19-Dec-2020,Stylo Retial
+1395,Danish Zaib,Bronze,101202,Kamalia WH,000022754,Muhammad Imran,Permanent,Sales Associate Footwear,SAF,16-Feb-2022,Stylo Retial
+1396,Danish Zaib,Bronze,101202,Kamalia WH,000040942,Ali Murtaza,Permanent,Stock Controller,SC,1-Jan-2026,Stylo Retial
+1397,Danish Zaib,Bronze,101202,Kamalia WH,000022111,Muhammad Farooq,Permanent,Sales Associate Non Footwear,SANF,16-Dec-2021,Stylo Retial
+1398,Danish Zaib,Bronze,101202,Kamalia WH,000021568,Zawar Hussain,Permanent,Sales Associate Footwear,SAF,9-Nov-2021,Stylo Retial
+1417,Danish Zaib,Bronze,101204,Kotli WH,000013892,Haroon Zulfiqar,Permanent,Store Manager,M2,15-Mar-2021,Stylo AJK Retail
+1418,Danish Zaib,Bronze,101204,Kotli WH,000026955,Atsam Ahmad,Permanent,Sales Associate Non Footwear,SANF,25-Mar-2023,Stylo AJK Retail
+1419,Danish Zaib,Bronze,101204,Kotli WH,000030749,Mr. Talha Ishaq,Permanent,Sales Associate Footwear,SAF,15-Nov-2023,Stylo AJK Retail
+1420,Danish Zaib,Bronze,101204,Kotli WH,000036690,Shelan Zafar,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2025,Stylo AJK Retail
+1421,Danish Zaib,Bronze,101204,Kotli WH,000033987,Muhammad Asim Shahid,Permanent,Sales Associate Footwear,SAF,1-Jun-2024,Stylo AJK Retail
+1422,Danish Zaib,Bronze,101204,Kotli WH,000039338,Muhammad Rukhasar,Permanent,Stock Controller,SC,2-Sep-2025,Stylo AJK Retail
+1589,Danish Zaib,Silver,101229,Dipalpur WH,000023660,Awais Faisal,Permanent,Sales Associate Footwear,SAF,1-Jun-2022,Stylo Retial
+1590,Danish Zaib,Silver,101229,Dipalpur WH,000023980,Mr. Muhammad Usman,Permanent,Stock Controller,SC,19-Jun-2022,Stylo Retial
+1591,Danish Zaib,Silver,101229,Dipalpur WH,000024102,Naeem Ahmad,Permanent,Sales Associate Footwear,SAF,4-Jul-2022,Stylo Retial
+1592,Danish Zaib,Silver,101229,Dipalpur WH,000035868,Ali Haider,Permanent,Stock Controller,SC,13-Dec-2024,Stylo Retial
+1593,Danish Zaib,Silver,101229,Dipalpur WH,000033177,Muhammad Ahmad,Permanent,Sales Associate Non Footwear,SANF,2-May-2024,Stylo Retial
+1594,Danish Zaib,Silver,101229,Dipalpur WH,000041182,Zeeshan Ali,Permanent,Sales Associate Non Footwear,SANF,2-Feb-2026,Stylo Retial
+1595,Danish Zaib,Silver,101229,Dipalpur WH,000031390,Muhammad Basharat Ullah Tahir,Permanent,Sales Associate Footwear,SAF,11-Jan-2024,Stylo Retial
+1596,Danish Zaib,Silver,101229,Dipalpur WH,000025786,Muhammad Hammad Musharaf Ali,Permanent,Retail Coordinator,RC,14-Nov-2022,Stylo Retial
+1597,Danish Zaib,Silver,101229,Dipalpur WH,000014005,Iqbal Amir,Permanent,Store Manager,M2,14-Apr-2021,Stylo Retial
+1598,Danish Zaib,Silver,101229,Dipalpur WH,000035023,Mr. Muhammad Umair,Trainee,Imam Masjid,G2,4-Oct-2024,Stylo Retial
+1625,Danish Zaib,Bronze,101235,Township LHR WH,000033520,Ali Raza,Permanent,Sales Associate Footwear,SAF,1-May-2024,Stylo Retial
+1626,Danish Zaib,Bronze,101235,Township LHR WH,000038912,Muhammad Ali,Permanent,Sales Associate Non Footwear,SANF,1-Jun-2025,Stylo Retial
+1627,Danish Zaib,Bronze,101235,Township LHR WH,000040539,Mr. Muhammad Umar,Permanent,Gallery In-Charge,G1,14-Nov-2025,Stylo Retial
+1628,Danish Zaib,Bronze,101235,Township LHR WH,000035718,Saqlain Ali,Permanent,Sales Associate Footwear,SAF,1-Dec-2024,Stylo Retial
+1629,Danish Zaib,Bronze,101235,Township LHR WH,000043217,Taimoor Ali,Permanent,Stock Controller,SC,8-Jun-2026,Stylo Retial
+1630,Danish Zaib,Bronze,101235,Township LHR WH,000038622,Taimoor Yaqoob,Permanent,Store Manager,M2,1-May-2025,Stylo Retial
+1631,Danish Zaib,Bronze,101235,Township LHR WH,000035530,Mr. Muhammad Saleem,Permanent,Retail Coordinator,RC,20-Nov-2024,Stylo Retial
+1632,Danish Zaib,Bronze,101235,Township LHR WH,000043216,Muhammad Zain,Permanent,Sales Associate Non Footwear,SANF,8-Jun-2026,Stylo Retial
+1633,Danish Zaib,Bronze,101235,Township LHR WH,000043917,Muhammad Younas,Permanent,Stock Controller,SC,17-Aug-2026,Stylo Retial
+1634,Danish Zaib,Bronze,101235,Township LHR WH,000034076,Hafiz Muhammad Amjad,Trainee,Imam Masjid,G2,7-Jun-2024,Stylo Retial
+1635,Danish Zaib,Bronze,101235,Township LHR WH,000044518,Sheraz Ali,Permanent,Stock Controller,SC,14-Sep-2026,Stylo Retial
+1636,Danish Zaib,Bronze,101235,Township LHR WH,000036706,Kaleem Ullah,Permanent,Sales Associate Footwear,SAF,11-Feb-2025,Stylo Retial
+1686,Danish Zaib,Silver,101241,Mall of Sargodha WH,000027315,Muhammad Haseeb,Permanent,Retail Coordinator,RC,23-Mar-2023,Stylo Retial
+1687,Danish Zaib,Silver,101241,Mall of Sargodha WH,000037352,Huzaifa Khalid,Permanent,Sales Associate Non Footwear,SANF,1-Mar-2025,Stylo Retial
+1688,Danish Zaib,Silver,101241,Mall of Sargodha WH,000041123,Shah Zaib Fiaz,Permanent,Stock Controller,SC,2-Feb-2026,Stylo Retial
+1689,Danish Zaib,Silver,101241,Mall of Sargodha WH,000010020,Muhamnmad Zubair Latif,Permanent,Store Manager,M2,1-Jan-2017,Stylo Retial
+1690,Danish Zaib,Silver,101241,Mall of Sargodha WH,000005653,Ali Raza,Permanent,Sales Associate Non Footwear,SANF,5-Sep-2013,Stylo Retial
+1691,Danish Zaib,Silver,101241,Mall of Sargodha WH,000037350,Rana Saad-ul Hassan,Permanent,Sales Associate Non Footwear,SANF,1-Mar-2025,Stylo Retial
+1692,Danish Zaib,Silver,101241,Mall of Sargodha WH,000037353,Muhammad Usman,Permanent,Sales Associate Footwear,SAF,1-Mar-2025,Stylo Retial
+1693,Danish Zaib,Silver,101241,Mall of Sargodha WH,000020375,Hasnain Asif,Permanent,Sales Associate Footwear,SAF,20-Aug-2021,Stylo Retial
+1694,Danish Zaib,Silver,101241,Mall of Sargodha WH,000044130,Naib Ullah,Trainee,Imam Masjid,G2,7-Sep-2026,Stylo Retial
+1695,Danish Zaib,Silver,101241,Mall of Sargodha WH,000044295,Usama Sarwar,Permanent,Stock Controller,SC,15-Sep-2026,Stylo Retial
+1696,Danish Zaib,Silver,101241,Mall of Sargodha WH,000002803,Haroon Maqbool,Permanent,Sales Associate Footwear,SAF,1-Mar-2011,Stylo Retial
+1697,Danish Zaib,Silver,101241,Mall of Sargodha WH,000039807,Waqas UL Hassan,Permanent,Gallery In-Charge,G1,4-Oct-2025,Stylo Retial
+1698,Danish Zaib,Silver,101241,Mall of Sargodha WH,000038688,Muhammad Awais,Permanent,Sales Associate Footwear,SAF,10-May-2025,Stylo Retial
+1699,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000031391,Muhammad Ahsan,Permanent,Sales Associate Footwear,SAF,10-Jan-2024,Stylo Retial
+1700,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000036800,Khurram Nisar,Permanent,Stock Controller,SC,16-Feb-2025,Stylo Retial
+1701,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000036801,Rafaqat Masih,Permanent,Sales Associate Non Footwear,SANF,16-Feb-2025,Stylo Retial
+1702,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000008777,Bilal Maqsood,Permanent,Sales Associate Footwear,SAF,2-Oct-2015,Stylo Retial
+1703,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000001054,Mr. Muhammad Naeem Zahoor,Permanent,Sales Associate Footwear,SAF,4-Aug-2008,Stylo Retial
+1704,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000039419,Mr. Muhammad Umair Shahzad Mr. Muhammad Umair Shahzad,Permanent,Stock Controller,SC,3-Sep-2025,Stylo Retial
+1705,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH DolmenMaiiHRWH,000040948,Hamid Bashir,Permanent,Stock Controller,SC,14-Jan-2026,Stylo Retial
+1706,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000030909,Mr. Muhammad Zahid Shafique Shafique,Permanent,Sales Associate Non Footwear,SANF,6-Dec-2023,Stylo Retial
+1707,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000024365,Mahroz Ali,Permanent,Store Manager,M2,3-Aug-2022,Stylo Retial
+1708,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000033929,Anas Arshid,Permanent,Gallery In-Charge,G1,3-Jun-2024,Stylo Retial
+1709,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000040844,Allah Ditta,Permanent,Stock Controller,SC,6-Jan-2026,Stylo Retial
+1710,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000025729,Aqeel Haider,Permanent,Retail Coordinator,RC,10-Nov-2022,Stylo Retial
+1711,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000038421,Asad Ullah,Trainee,Imam Masjid,G2,3-Mar-2025,Stylo Retial
+1712,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000044259,Muhmmad Adeel,Permanent,Stock Controller,SC,7-Sep-2026,Stylo Retial
+1713,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000036297,Husnain,Permanent,Sales Associate Footwear,SAF,6-Jan-2025,Stylo Retial
+1714,Danish Zaib,Diamond,101242,Dolmen Mall LHR WH,000040708,Ali Asad,Permanent,Retail Coordinator,RC,16-Dec-2025,Stylo Retial
+1715,Danish Zaib,Gold,101242,Dolmen Mall LHR WH,000045454,Ali Raza,Trainee,Stock Controller,SC,2-Nov-2026,Stylo Retial
+1761,Danish Zaib,Platinum,101253,Liberty-4 WH,000002186,Mr. Muhammad Qasim Ali,Permanent,Retail Coordinator,RC,20-Jul-2010,Stylo Retial
+1762,Danish Zaib,Platinum,101253,Liberty-4 WH,000034006,Waaiz Sohail,Permanent,Stock Controller,SC,8-Jun-2024,Stylo Retial
+1763,Danish Zaib,Platinum,101253,Liberty-4 WH,000036806,Muhammad Faizan Mushtag,Permanent,Stock Controller,SC,1-Feb-2025,Stylo Retial
+1764,Danish Zaib,Platinum,101253,Liberty-4 WH,000001247,Shahid Pervaiz,Permanent,Store Manager,M2,8-Nov-2007,Stylo Retial
+1765,Danish Zaib,Platinum,101253,Liberty-4 WH,000024440,Mr. Muhammad Waleed,Permanent,Sales Associate Footwear,SAF,1-Aug-2022,Stylo Retial
+1766,Danish Zaib,Platinum,101253,Liberty-4 WH,000026182,Ahsan Iftikhar,Permanent,Retail Coordinator,RC,1-Jan-2023,Stylo Retial
+1767,Danish Zaib,Platinum,101253,Liberty-4 WH,000003824,Mr. Muhammad Rashid Minhas,Permanent,Sales Associate Footwear,SAF,3-Mar-2012,Stylo Retial
+1768,Danish Zaib,Platinum,101253,Liberty-4 WH,000026581,Muhammad Hammad,Permanent,Sales Associate Non Footwear,SANF,3-Feb-2023,Stylo Retial
+1769,Danish Zaib,Platinum,101253,Liberty-4 WH,000025218,Sajid Hussain,Permanent,Stock Controller,SC,10-Oct-2022,Stylo Retial
+1770,Danish Zaib,Platinum,101253,Liberty-4 WH,000034369,Shahzaib,Permanent,Sales Associate Footwear,SAF,1-Aug-2024,Stylo Retial
+1771,Danish Zaib,Platinum,101253,Liberty-4 WH,000036588,Mr. Muhammad Shoaib,Permanent,Stock Controller,SC,6-Feb-2025,Stylo Retial
+1772,Danish Zaib,Platinum,101253,Liberty-4 WH,000039775,Rameez Mehmood,Permanent,Sales Associate Footwear,SAF,1-Oct-2025,Stylo Retial
+1773,Danish Zaib,Platinum,101253,Liberty-4 WH,000006936,Amir Khan,Permanent,Sales Associate Footwear,SAF,1-Jun-2014,Stylo Retial
+1774,Danish Zaib,Platinum,101253,Liberty-4 WH,000038007,Ibrahim Mansoor,Permanent,Stock Controller,SC,10-Apr-2025,Stylo Retial
+1775,Danish Zaib,Platinum,101253,Liberty-4 WH,000025228,Muhammad Faisal,Permanent,Sales Associate Non Footwear,SANF,1-Oct-2022,Stylo Retial
+1776,Danish Zaib,Platinum,101253,Liberty-4 WH,000040582,Ali Shafique,Permanent,Stock Controller,SC,8-Dec-2025,Stylo Retial
+1777,Danish Zaib,Platinum,101253,Liberty-4 WH,000013277,Mohsin Shah,Permanent,Gallery In-Charge,G1,21-Nov-2020,Stylo Retial
+1778,Danish Zaib,Platinum,101253,Liberty-4 WH,000028374,Ali Raza,Permanent,Sales Associate Non Footwear,SANF,6-Jun-2023,Stylo Retial
+1779,Danish Zaib,Platinum,101253,Liberty-4 WH,000043305,Hamna Kainat,Permanent,Sales Associate Non Footwear,SANF,30-Jun-2026,Stylo Retial
+1780,Danish Zaib,Platinum,101253,Liberty-4 WH,000043623,Mudassar Ali,Permanent,Stock Controller,SC,1-Aug-2026,Stylo Retial
+1781,Danish Zaib,Platinum,101253,Liberty-4 WH,000044264,Muhammad Asim,Permanent,Stock Controller,SC,11-Sep-2026,Stylo Retial
+1782,Danish Zaib,Platinum,101253,Liberty-4 WH,000033779,Mr. Muhammad Muaz,Trainee,Imam Masjid,G2,16-May-2024,Stylo Retial
+1783,Danish Zaib,Platinum,101253,Liberty-4 WH,000044789,Muhammad Hamza Shabbir,Permanent,Retail Coordinator,RC,14-Oct-2026,Stylo Retial
+1784,Danish Zaib,Platinum,101253,Liberty-4 WH,000043997,Fatima Rafique,Permanent,Sales Associate Non Footwear,SANF,18-Aug-2026,Stylo Retial
+1794,Danish Zaib,Bronze,101256,Haveli Lakha WH,000031895,Mr. Muhammad Sajjad Shakir,Permanent,Sales Associate Footwear,SAF,20-Feb-2024,Stylo Retial
+1795,Danish Zaib,Bronze,101256,Haveli Lakha WH,000023659,Muhammad Arslan,Permanent,Sales Associate Non Footwear,SANF,6-Jun-2022,Stylo Retial
+1796,Danish Zaib,Bronze,101256,Haveli Lakha WH,000023158,Ghulam Mustafa,Permanent,Store Manager,M2,20-Mar-2022,Stylo Retial
+1797,Danish Zaib,Bronze,101256,Haveli Lakha WH,000040615,Tasawar Ali,Permanent,Stock Controller,SC,10-Dec-2025,Stylo Retial
+1798,Danish Zaib,Bronze,101256,Haveli Lakha WH,000040828,Zafar Shaheen,Permanent,Sales Associate Footwear,SAF,3-Jan-2026,Stylo Retial
+1890,Danish Zaib,Silver,101270,CP Bedian Road WH,000028095,Muhammad Ishaq,Permanent,Sales Associate Footwear,SAF,10-May-2023,Stylo Retial
+1891,Danish Zaib,Silver,101270,CP Bedian Road WH,000022156,Muhammad Afag,Permanent,Gallery In-Charge,G1,7-Dec-2021,Stylo Retial
+1892,Danish Zaib,Silver,101270,CP Bedian Road WH,000039005,Samueil Gill,Permanent,Sales Associate Footwear,SAF,14-Jun-2025,Stylo Retial
+1893,Danish Zaib,Silver,101270,CP Bedian Road WH,000033649,Faheem Fajroo,Permanent,Sales Associate Non Footwear,SANF,15-May-2024,Stylo Retial
+1894,Danish Zaib,Silver,101270,CP Bedian Road WH,000036804,Talha Mehmood,Permanent,Sales Associate Non Footwear,SANF,3-Feb-2025,Stylo Retial
+1895,Danish Zaib,Silver,101270,CP Bedian Road WH,000043424,Hamza Farooq,Permanent,Sales Associate Footwear,SAF,13-Jul-2026,Stylo Retial
+1896,Danish Zaib,Silver,101270,CP Bedian Road WH,000043919,Maqsood Ahmad,Permanent,Stock Controller,SC,8-Aug-2026,Stylo Retial
+1897,Danish Zaib,Silver,101270,CP Bedian Road WH,000013821,Syed Husnain Shah Bukhari,Permanent,Store Manager,M2,9-Mar-2021,Stylo Retial
+1898,Danish Zaib,Silver,101270,CP Bedian Road WH,000031405,Muhmmad Luqman,Trainee,Imam Masjid,G2,14-Dec-2023,Stylo Retial
+1899,Danish Zaib,Silver,101270,CP Bedian Road WH,000035719,Zain ul Wahab,Permanent,Retail Coordinator,RC,1-Dec-2024,Stylo Retial
+1900,Danish Zaib,Silver,101270,CP Bedian Road WH,000044697,Muhammad Waris,Permanent,Stock Controller,SC,3-Oct-2026,Stylo Retial
+1942,Danish Zaib,Bronze,101278,Stylo FOL WH,000008251,Arslan Raza,Permanent,Store Manager,M2,10-Apr-2015,Stylo Retial
+1943,Danish Zaib,Bronze,101278,Stylo FOL WH,000028375,Mr. Muhammad Yousaf,Permanent,Sales Associate Footwear,SAF,6-Jun-2023,Stylo Retial
+1944,Danish Zaib,Bronze,101278,Stylo FOL WH,000026226,Salman,Permanent,Sales Associate Footwear,SAF,1-Jan-2023,Stylo Retial
+1945,Danish Zaib,Bronze,101278,Stylo FOL WH,000040585,Imad Ullah,Permanent,Gallery In-Charge,G1,4-Dec-2025,Stylo Retial
+1946,Danish Zaib,Bronze,101278,Stylo FOL WH,000036296,Mr. Muhammad Uzair Ali,Permanent,Sales Associate Non Footwear,SANF,8-Jan-2025,Stylo Retial
+1947,Danish Zaib,Bronze,101278,Stylo FOL WH,000042973,Fakhraj Ali Khan,Permanent,Sales Associate Non Footwear,SANF,14-May-2026,Stylo Retial
+1948,Danish Zaib,Bronze,101278,Stylo FOL WH,000040364,Ghulam Mustfa,Permanent,Sales Associate Non Footwear,SANF,1-Dec-2025,Stylo Retial
+1949,Danish Zaib,Bronze,101278,Stylo FOL WH,000035573,Sharoon,Permanent,Retail Coordinator,RC,20-Nov-2024,Stylo Retial
+1950,Danish Zaib,Bronze,101278,Stylo FOL WH,000044523,Hassan Raza,Permanent,Stock Controller,SC,18-Sep-2026,Stylo Retial
+1951,Danish Zaib,Bronze,101278,Stylo FOL WH,000044885,Ghulam Abbas,Permanent,Sales Associate Non Footwear,SANF,2-Nov-2026,Stylo Retial
+1952,Danish Zaib,Bronze,101279,Double Road Malakwal WH,000040666,Ibrar Hussain,Permanent,Sales Associate Footwear,SAF,11-Dec-2025,Stylo Retial
+1953,Danish Zaib,Bronze,101279,Double Road Malakwal WH,000039852,Sana Ullah,Permanent,Sales Associate Footwear,SAF,1-Oct-2025,Stylo Retial
+1954,Danish Zaib,Bronze,101279,Double Road Malakwal WH,000041151,Bilal Khaleeq,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2026,Stylo Retial
+1955,Danish Zaib,Bronze,101279,Double Road Malakwal WH,000043931,Rao Abdullah Khan,Permanent,Stock Controller,SC,18-Aug-2026,Stylo Retial
+1956,Danish Zaib,Bronze,101279,Double Road Malakwal WH,000041009,Muhammad Farooq,Permanent,Sales Associate Non Footwear,SANF,22-Jan-2026,Stylo Retial
+1957,Danish Zaib,Bronze,101279,Double Road Malakwal WH,000011120,Tariq Mehmood,Permanent,Store Manager,M2,1-Feb-2018,Stylo Retial
+1986,Danish Zaib,Bronze,101285,Mall of Kharian WH,000002098,Muhammad Husnain Hussain,Permanent,Store Manager,M2,1-Jun-2010,Stylo Retial
+1987,Danish Zaib,Bronze,101285,Mall of Kharian WH,000041241,Dilawar Afzal,Permanent,Sales Associate Footwear,SAF,11-Feb-2026,Stylo Retial
+1988,Danish Zaib,Bronze,101285,Mall of Kharian WH,000043146,Muhammad Umair,Permanent,Stock Controller,SC,13-May-2026,Stylo Retial
+1989,Danish Zaib,Bronze,101285,Mall of Kharian WH,000043147,Muhammad Dawood,Permanent,Sales Associate Non Footwear,SANF,13-May-2026,Stylo Retial
+1990,Danish Zaib,Bronze,101285,Mall of Kharian WH,000043145,Adil Shahzad,Permanent,Sales Associate Footwear,SAF,13-May-2026,Stylo Retial
+1991,Danish Zaib,Bronze,101285,Mall of Kharian WH,000043622,Muhammad Hussain,Permanent,Stock Controller,SC,1-Aug-2026,Stylo Retial
+1992,Danish Zaib,Bronze,101285,Mall of Kharian WH,000044172,Sher Ali,Permanent,Stock Controller,SC,7-Sep-2026,Stylo Retial
+2060,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000041227,Mohsin Rahim,Permanent,Stock Controller,SC,12-Feb-2026,Stylo Retial
+2061,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000002440,Ammer Ullah Din Muhammad,Permanent,Sales Associate Non Footwear,SANF,22-Dec-2010,Stylo Retial
+2062,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000026513,Ali Hassan Toor,Permanent,Sales Associate Footwear,SAF,1-Feb-2023,Stylo Retial
+2063,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000035563,Ali Muhammad,Permanent,Sales Associate Non Footwear,SANF,6-Nov-2024,Stylo Retial
+2064,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000038970,Amir Bashir,Permanent,Sales Associate Non Footwear,SANF,16-Jun-2025,Stylo Retial
+2065,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000001537,Kashif Attiq,Permanent,Store Manager,M2,20-Aug-2009,Stylo Retial
+2066,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000013651,Adnan Mirza,Permanent,Sales Associate Footwear,SAF,11-Jan-2021,Stylo Retial
+2067,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000041226,Farhan Shabbir,Permanent,Sales Associate Footwear,SAF,12-Feb-2026,Stylo Retial
+2068,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000038883,Muhammad Ramzan,Permanent,Retail Coordinator,RC,1-Jun-2025,Stylo Retial
+2069,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000044686,Shahzad Zaib,Permanent,Stock Controller,SC,5-Oct-2026,Stylo Retial
+2070,Danish Zaib,Silver,101501,Hakim Mall Mandi Baha-ud-din Fran,000035870,Muhmmad Ahmad,Permanent,Sales Associate Footwear,SAF,12-Dec-2024,Stylo Retial
+2075,Danish Zaib,Bronze,101506,Jalal PurJattan Franchise WH,000021588,Abdullah Aslam,Permanent,Sales Associate Non Footwear,SANF,1-Nov-2021,Stylo Franchise
+2076,Danish Zaib,Bronze,101506,Jalal PurJattan Franchise WH,000036349,Sarmad Iqbal,Permanent,Sales Associate Footwear,SAF,10-Jan-2025,Stylo Franchise
+2077,Danish Zaib,Bronze,101506,Jalal Pur Jattan Franchise WH,000000702,Syed Khawar Safdar,Permanent,Store Manager,M2,14-Aug-2006,Stylo Franchise
+2078,Danish Zaib,Bronze,101506,Jalal Pur Jattan Franchise WH,000043177,Tayyab Ahmed,Permanent,Stock Controller,SC,1-Jun-2026,Stylo Franchise
+2079,Danish Zaib,Bronze,101506,Jalal Pur Jattan Franchise WH,000044692,Muhammad Rehan,Permanent,Sales Associate Non Footwear,SANF,1-Oct-2026,Stylo Franchise
+2080,Danish Zaib,Bronze,101506,Jalal PurJattan Franchise WH,000044882,Adnan Arif,Permanent,Sales Associate Footwear,SAF,1-Nov-2026,Stylo Franchise
+2093,Danish Zaib,Bronze,101512,Phalia WH,000030387,Muhammad Bilal,Permanent,Sales Associate Footwear,SAF,18-Oct-2023,Stylo Franchise
+2094,Danish Zaib,Bronze,101512,Phalia WH,000034139,Ali Hamza,Permanent,Sales Associate Footwear,SAF,8-Jul-2024,Stylo Franchise
+2095,Danish Zaib,Bronze,101512,Phalia WH,000038459,Ali Husnain,Permanent,Sales Associate Non Footwear,SANF,3-Apr-2025,Stylo Franchise
+2096,Danish Zaib,Bronze,101512,Phalia WH,000039935,Muhammad Hasnain Umer,Permanent,Stock Controller,SC,19-Oct-2025,Stylo Franchise
+2097,Danish Zaib,Bronze,101512,Phalia WH,000041133,Noman Ali,Permanent,Store Manager,M2,1-Feb-2026,Stylo Franchise
+2104,Danish Zaib,Bronze,101518,Sarai Alamgir,000011686,Ali Raza,Permanent,Sales Associate Footwear,SAF,1-Jul-2018,Stylo Franchise
+2105,Danish Zaib,Bronze,101518,Sarai Alamgir,000011739,Mohsin Ali,Permanent,Sales Associate Non Footwear,SANF,1-Sep-2020,Stylo Franchise
+2106,Danish Zaib,Bronze,101518,Sarai Alamgir,000021965,Husnain Tariq,Permanent,Sales Associate Non Footwear,SANF,2-Dec-2021,Stylo Franchise
+2107,Danish Zaib,Bronze,101518,Sarai Alamgir,000006814,Mr. Muhammad Usman,Permanent,Sales Associate Footwear,SAF,1-May-2014,Stylo Franchise
+2108,Danish Zaib,Bronze,101518,Sarai Alamgir,000038572,Ali Hamza,Permanent,Stock Controller,SC,3-May-2025,Stylo Franchise
+2109,Danish Zaib,Bronze,101518,Sarai Alamgir,000039834,Muhammad Bilal,Permanent,Stock Controller,SC,1-Oct-2025,Stylo Franchise
+2110,Danish Zaib,Bronze,101518,Sarai Alamgir,000039835,Muhammad Hamza Jamal,Permanent,Sales Associate Footwear,SAF,1-Oct-2025,Stylo Franchise
+2111,Danish Zaib,Bronze,101518,Sarai Alamgir,000000605,Shaheen Saaqi,Permanent,Store Manager,M2,18-Apr-2007,Stylo Franchise
+2112,Danish Zaib,Bronze,101523,Alipur Chatha WH,000012896,Shamshad Pervaiz,Permanent,Store Manager,M2,8-Jan-2020,Stylo Franchise
+2113,Danish Zaib,Bronze,101523,Alipur Chatha WH,000034636,Jahanzaib ALi,Permanent,Sales Associate Footwear,SAF,9-Sep-2024,Stylo Franchise
+2114,Danish Zaib,Bronze,101523,Alipur Chatha WH,000021021,Talha Munib,Permanent,Sales Associate Footwear,SAF,20-Sep-2021,Stylo Franchise
+2115,Danish Zaib,Bronze,101523,Alipur Chatha WH,000038902,Ali Sheraz,Permanent,Sales Associate Non Footwear,SANF,3-Jun-2025,Stylo Franchise
+2116,Danish Zaib,Bronze,101523,Alipur Chatha WH,000035615,Usman Ahmed,Permanent,Sales Associate Footwear,SAF,1-Dec-2024,Stylo Franchise
+2117,Danish Zaib,Bronze,101523,Alipur Chatha WH,000044071,Talha Azam Talha Azam,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Franchise
+2140,Danish Zaib,Bronze,101531,Pir Mahal WH,000035082,Atif,Permanent,Stock Controller,SC,12-Oct-2024,Stylo Franchise
+2141,Danish Zaib,Bronze,101531,Pir Mahal WH,000022589,Usama Asghar,Permanent,Sales Associate Footwear,SAF,1-Feb-2022,Stylo Franchise
+2142,Danish Zaib,Bronze,101531,Pir Mahal WH,000034058,Nadeem Hassan,Permanent,Sales Associate Non Footwear,SANF,1-Jun-2024,Stylo Franchise
+2143,Danish Zaib,Bronze,101531,Pir Mahal WH,000022821,Qasir Waheed,Permanent,Store Manager,M2,18-Feb-2022,Stylo Franchise
+2156,Danish Zaib,Bronze,101535,Gojra MBD WH,000039346,Muhammad Waseem,Permanent,Stock Controller,SC,4-Sep-2025,Stylo Franchise
+2157,Danish Zaib,Bronze,101535,Gojra MBD WH,000039670,Zeeshan Mazhar,Permanent,Sales Associate Footwear,SAF,18-Sep-2025,Stylo Franchise
+2158,Danish Zaib,Bronze,101535,Gojra MBD WH,000013807,Qaiser Ali,Permanent,Store Manager,M2,9-Mar-2021,Stylo Franchise
+2159,Danish Zaib,Bronze,101535,Gojra MBD,000044881,Muhammad Tayyab,Permanent,Stock Controller,SC,4-Nov-2026,Stylo Franchise
+2165,Danish Zaib,Bronze,101539,Bhera WH,000036333,Wagar Rehman,Permanent,Sales Associate Non Footwear,SANF,15-Jan-2025,Stylo Franchise
+2166,Danish Zaib,Bronze,101539,Bhera WH,000011839,Mohsin Raza,Permanent,Store Manager,M2,1-Oct-2018,Stylo Franchise
+2167,Danish Zaib,Bronze,101539,Bhera WH,000043405,Ali Hassan,Permanent,Stock Controller,SC,16-Jul-2026,Stylo Franchise
+2168,Danish Zaib,Bronze,101539,Bhera WH,000021919,Muhammad Hammad,Permanent,Sales Associate Footwear,SAF,2-Dec-2021,Stylo Franchise
+2169,Danish Zaib,Bronze,101539,Bhera WH,000040085,Subhan,Permanent,Sales Associate Footwear,SAF,1-Nov-2025,Stylo Franchise
+2170,Danish Zaib,Bronze,101540,Renal Khurd WH,000038645,Faisal Rafiq,Permanent,Stock Controller,SC,1-May-2025,Stylo Franchise
+2171,Danish Zaib,Bronze,101540,Renal Khurd WH,000024394,Muhammad Maqsood,Permanent,Sales Associate Footwear,SAF,11-Aug-2022,Stylo Franchise
+2172,Danish Zaib,Bronze,101540,Renal Khurd WH,000011901,Aleem Nazir,Permanent,Store Manager,M2,7-Nov-2018,Stylo Franchise
+2173,Danish Zaib,Bronze,101540,Renal Khurd WH,000031170,Muhammad Ehtisham,Permanent,Sales Associate Non Footwear,SANF,20-Dec-2023,Stylo Franchise
+2188,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000038140,Mirza Taimoor IQBAL,Permanent,Sales Associate Non Footwear,SANF,1-Mar-2025,Stylo Franchise
+2189,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000038133,Muhammad Ibraheem,Permanent,Sales Associate Footwear,SAF,14-Apr-2025,Stylo Franchise
+2190,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000039671,Muhammad Adil,Permanent,Stock Controller,SC,15-Sep-2025,Stylo Franchise
+2191,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000039836,Muhammad Ali,Permanent,Sales Associate Non Footwear,SANF,5-Oct-2025,Stylo Franchise
+2192,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000024826,Muhammad Kamran Khan,Permanent,Store Manager,M2,2-Sep-2022,Stylo Franchise
+2193,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000039838,Muhammad Ali,Permanent,Sales Associate Non Footwear,SANF,7-Oct-2025,Stylo Franchise
+2194,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan WH,000044691,Muhammad Ali,Permanent,Stock Controller,SC,1-Oct-2026,Stylo Franchise
+2195,Danish Zaib,Bronze,101544,Kotla Arab Ali Khan,000045453,Habibullah,Trainee,Imam Masjid,G2,19-Nov-2026,Stylo Franchise
+2202,Danish Zaib,Bronze,101546,Bhimber WH,000038281,Shahbaz Ahmad,Permanent,Sales Associate Footwear,SAF,1-Mar-2025,Stylo AJK Retail
+2203,Danish Zaib,Bronze,101546,Bhimber WH,000038285,Hassan Ali,Permanent,Sales Associate Footwear,SAF,1-Mar-2025,Stylo AJK Retail
+2204,Danish Zaib,Bronze,101546,Bhimber WH,000038288,Afaq Younas,Permanent,Sales Associate Footwear,SAF,1-Mar-2025,Stylo AJK Retail
+2205,Danish Zaib,Bronze,101546,Bhimber WH,000038423,Raja Anas Maqsood,Permanent,Store Manager,M2,12-Mar-2025,Stylo AJK Retail
+2206,Danish Zaib,Bronze,101546,Bhimber WH,000039406,Abdul Wahab Tariq,Permanent,Stock Controller,SC,1-Sep-2025,Stylo AJK Retail
+2218,Danish Zaib,Bronze,101549,Zarrar Shaheed Road Lahore WH,000035080,Mr. Muhammad Sayam,Permanent,Sales Associate Non Footwear,SANF,16-Oct-2024,Stylo Retial
+2219,Danish Zaib,Bronze,101549,ZarrarShaheedRoad LahoreWH,000025885,Zaigham Ali Butt,Permanent,Sales Associate Footwear,SAF,1-Dec-2022,Stylo Retial
+2220,Danish Zaib,Bronze,101549,Zarrar Shaheed Road Lahore WH,000041148,Abubakar Siddiqe,Permanent,Stock Controller,SC,9-Feb-2026,Stylo Retial
+2221,Danish Zaib,Bronze,101549,Zarrar Shaheed Road Lahore WH,000013759,Muhamamd Hasir Munir,Permanent,Store Manager,M2,10-Feb-2021,Stylo Retial
+2222,Danish Zaib,Bronze,101549,Zarrar Shaheed Road Lahore WH,000030904,Mohsin Khan,Permanent,Sales Associate Non Footwear,SANF,5-Dec-2023,Stylo Retial
+2223,Danish Zaib,Bronze,101549,Zarrar Shaheed Road LahoreWH,000043787,M.Huzaifa Asif,Permanent,Stock Controller,SC,1-Aug-2026,Stylo Retial
+2224,Danish Zaib,Gold,104001,CS Link Road WH,000036037,Shahzaib Ali,Permanent,Gallery In-Charge,G1,11-Dec-2024,Stylo Retial
+2225,Danish Zaib,Gold,104001,CS Link Road WH,000034187,Mr. Muhammad Shahriyar,Permanent,Sales Associate Footwear,SAF,5-Jul-2024,Stylo Retial
+2226,Danish Zaib,Gold,104001,CS Link Road WH,000034659,Qasim Ali,Permanent,Stock Controller,SC,1-Sep-2024,Stylo Retial
+2227,Danish Zaib,Gold,104001,CS Link Road WH,000040742,Mubashar Ali,Permanent,Sales Associate Non Footwear,SANF,20-Dec-2025,Stylo Retial
+2228,Danish Zaib,Gold,104001,CS Link Road WH,000041218,Shahzad Ali,Permanent,Sales Associate Footwear,SAF,10-Feb-2026,Stylo Retial
+2229,Danish Zaib,Gold,104001,CS Link Road WH,000043265,Ansar Sadagat,Permanent,Stock Controller,SC,17-Jun-2026,Stylo Retial
+2230,Danish Zaib,Gold,104001,CS Link Road WH,000043458,Abdur Rehman Baig,Permanent,Stock Controller,SC,18-Jul-2026,Stylo Retial
+2231,Danish Zaib,Gold,104001,CS Link Road WH,000010496,Azeem Iqbal,Permanent,Sales Associate Non Footwear,SANF,2-Mar-2017,Stylo Retial
+2232,Danish Zaib,Gold,104001,CS Link Road WH,000030553,Arbaz Hussain,Permanent,Retail Coordinator,RC,6-Oct-2023,Stylo Retial
+2233,Danish Zaib,Gold,104001,CS Link Road WH,000039770,Mr. Muhammad Usman,Permanent,Stock Controller,SC,2-Oct-2025,Stylo Retial
+2234,Danish Zaib,Gold,104001,CS Link Road WH,000031846,Muhammad Hamid,Trainee,Imam Masjid,G2,13-Feb-2024,Stylo Retial
+2235,Danish Zaib,Gold,104001,CS Link Road WH,000044108,Zainab Bibi,Permanent,Sales Associate Non Footwear,SANF,2-Sep-2026,Stylo Retial
+2236,Danish Zaib,Gold,104001,CS Link Road WH,000044733,Ali Haider,Permanent,Stock Controller,SC,8-Oct-2026,Stylo Retial
+2237,Danish Zaib,Gold,104001,CS Link Road WH,000034365,Maqsood Ahmad,Permanent,Sales Associate Footwear,SAF,9-Aug-2024,Stylo Retial
+2238,Danish Zaib,Gold,104001,CS Link Road WH,000012649,Waseem Ahmad,Permanent,Stock Controller,SC,5-Nov-2019,Stylo Retial
+2239,Danish Zaib,Gold,104001,CS Link Road WH,000045321,Iram Shahzadi,Trainee,Sales Associate Non Footwear,SANF,16-Nov-2026,Stylo Retial
+2292,Danish Zaib,Platinum,104004,CS Gujrat WH,000006818,Muhammad Ahtisham Ul Haq,Permanent,Store Manager,M2,1-May-2014,Stylo Retial
+2293,Danish Zaib,Platinum,104004,CS Gujrat WH,000011265,Adnan Fazal,Permanent,Retail Coordinator,RC,1-Apr-2019,Stylo Retial
+2294,Danish Zaib,Platinum,104004,CS Gujrat WH,000011465,Umair Amber,Permanent,Sales Associate Footwear,SAF,22-Apr-2018,Stylo Retial
+2295,Danish Zaib,Platinum,104004,CS Gujrat WH CSGuiratWH,000012035,Umer Mehmood,Permanent,Sales Associate Footwear,SAF,1-Feb-2019,Stylo Retial
+2296,Danish Zaib,Platinum,104004,CS Gujrat WH,000012809,Muhammad Asim Javaid,Permanent,Gallery In-Charge,G1,12-Dec-2019,Stylo Retial
+2297,Danish Zaib,Platinum,104004,CS Gujrat WH,000022941,Mr. Yasir Bashir,Permanent,Sales Associate Footwear,SAF,4-Mar-2022,Stylo Retial
+2298,Danish Zaib,Platinum,104004,CS Gujrat WH,000035769,Zeeshan Haider Adan,Permanent,Stock Controller,SC,11-Dec-2024,Stylo Retial
+2299,Danish Zaib,Platinum,104004,CS Gujrat WH,000025307,Ghulam Zain,Permanent,Retail Coordinator,RC,16-Oct-2022,Stylo Retial
+2300,Danish Zaib,Platinum,104004,CS Gujrat WH,000011693,Shahzad Gul Bahar,Permanent,Retail Coordinator,RC,1-Jul-2018,Stylo Retial
+2301,Danish Zaib,Platinum,104004,CS Gujrat WH,000037140,Arslan Ali,Permanent,Sales Associate Non Footwear,SANF,11-Apr-2025,Stylo Retial
+2302,Danish Zaib,Platinum,104004,CS Gujrat WH,000041235,Muhammad Habib,Permanent,Stock Controller,SC,6-Feb-2026,Stylo Retial
+2303,Danish Zaib,Platinum,104004,CS Gujrat WH,000042350,Mr. Sawera Nadeem,Permanent,Sales Associate Non Footwear,SANF,7-Mar-2026,Stylo Retial
+2304,Danish Zaib,Platinum,104004,CS Gujrat WH,000022052,Abdul Rehman,Permanent,Sales Associate Footwear,SAF,15-Dec-2021,Stylo Retial
+2305,Danish Zaib,Platinum,104004,CS Gujrat WH,000043013,Meharban Bashir,Permanent,Sales Associate Non Footwear,SANF,16-May-2026,Stylo Retial
+2306,Danish Zaib,Platinum,104004,CS Gujrat WH,000033501,Ahsan Ali,Permanent,Sales Associate Footwear,SAF,6-May-2024,Stylo Retial
+2307,Danish Zaib,Platinum,104004,CS Gujrat WH,000043996,KASHIF ALI,Permanent,Stock Controller,SC,21-Aug-2026,Stylo Retial
+2308,Danish Zaib,Platinum,104004,CS Gujrat WH,000033502,Jawad Murtaza,Permanent,Sales Associate Non Footwear,SANF,6-May-2024,Stylo Retial
+2309,Danish Zaib,Platinum,104004,CS Gujrat WH,000035613,Mr. Muhammad Rehan,Permanent,Sales Associate Footwear,SAF,1-Dec-2024,Stylo Retial
+2310,Danish Zaib,Platinum,104004,CS Gujrat WH,000041253,Shahzaib Salam Khan,Permanent,Stock Controller,SC,6-Feb-2026,Stylo Retial
+2311,Danish Zaib,Platinum,104004,CS Gujrat WH,000044127,Nimra Ansar,Permanent,Sales Associate Non Footwear,SANF,7-Sep-2026,Stylo Retial
+2312,Danish Zaib,Platinum,104004,CS Gujrat WH,000044128,SHAH ZAIB,Permanent,Stock Controller,SC,7-Sep-2026,Stylo Retial
+2313,Danish Zaib,Platinum,104004,CS Gujrat WH,000043519,Amir Sohail,Permanent,Sales Associate Non Footwear,SANF,22-Jul-2026,Stylo Retial
+2314,Danish Zaib,Platinum,104004,CS Gujrat WH,000044754,Muhammad Arman Ashraf,Permanent,Stock Controller,SC,12-Oct-2026,Stylo Retial
+2396,Danish Zaib,Gold,104011,CS Sahiwal WH,000036664,Ali Raza,Permanent,Stock Controller,SC,9-Jan-2025,Stylo Retial
+2397,Danish Zaib,Gold,104011,CS Sahiwal WH,000011189,Muhammad Arslan,Permanent,Retail Coordinator,RC,3-Feb-2018,Stylo Retial
+2398,Danish Zaib,Gold,104011,CS Sahiwal WH,000038550,Mr. Muhammad Umar,Permanent,Stock Controller,SC,16-Apr-2025,Stylo Retial
+2399,Danish Zaib,Gold,104011,CS Sahiwal WH,000008857,Ahmad Ali,Permanent,Sales Associate Non Footwear,SANF,7-Nov-2015,Stylo Retial
+2400,Danish Zaib,Gold,104011,CS Sahiwal WH,000021554,Mr. Muhammad Waqas,Permanent,Sales Associate Footwear,SAF,2-Nov-2021,Stylo Retial
+2401,Danish Zaib,Gold,104011,CS Sahiwal WH,000041387,Noreen Akbar,Permanent,Sales Associate Non Footwear,SANF,16-Feb-2026,Stylo Retial
+2402,Danish Zaib,Gold,104011,CS Sahiwal WH,000002811,Rizwan Ali Ramzan,Permanent,Gallery In-Charge,G1,1-Apr-2011,Stylo Retial
+2403,Danish Zaib,Gold,104011,CS Sahiwal WH,000000899,Sajid Ali,Permanent,Store Manager,M2,5-Sep-2007,Stylo Retial
+2404,Danish Zaib,Gold,104011,CS Sahiwal WH,000002596,Ahsan Raza Hussain,Permanent,Sales Associate Footwear,SAF,1-Jan-2011,Stylo Retial
+2405,Danish Zaib,Gold,104011,CS Sahiwal WH,000013184,Muhammad Atif,Permanent,Sales Associate Non Footwear,SANF,19-Oct-2020,Stylo Retial
+2406,Danish Zaib,Gold,104011,CS Sahiwal WH,000031430,Asad Akhtar,Permanent,Sales Associate Footwear,SAF,15-Jan-2024,Stylo Retial
+2407,Danish Zaib,Gold,104011,CS Sahiwal WH,000031716,Shaban Ahmad,Permanent,Sales Associate Non Footwear,SANF,10-Feb-2024,Stylo Retial
+2408,Danish Zaib,Gold,104011,CS Sahiwal WH,000043939,Ahsan Manzoor,Permanent,Sales Associate Footwear,SAF,14-Aug-2026,Stylo Retial
+2409,Danish Zaib,Gold,104011,CS Sahiwal WH,000044258,Iqra Mujahid,Permanent,Sales Associate Non Footwear,SANF,5-Sep-2026,Stylo Retial
+2410,Danish Zaib,Gold,104011,CS Sahiwal WH,000031814,Muhammad Abdullah,Trainee,Imam Masjid,G2,17-Feb-2024,Stylo Retial
+2411,Danish Zaib,Gold,104011,CS Sahiwal WH,000044068,Abu Bakar,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+2448,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000012025,Mr. Muhammad Najam,Permanent,Sales Associate Footwear,SAF,1-Feb-2019,Stylo Retial
+2449,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000040125,Syed Murtaza Hussain,Permanent,Stock Controller,SC,7-Nov-2025,Stylo Retial
+2450,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000035636,Faizan Ali,Permanent,Sales Associate Non Footwear,SANF,2-Dec-2024,Stylo Retial
+2451,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000040700,Muhammad Hussnain,Permanent,Sales Associate Non Footwear,SANF,16-Dec-2025,Stylo Retial
+2452,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000004698,Shahzaib Shamim,Permanent,Store Manager,M2,17-Sep-2012,Stylo Retial
+2453,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000023999,Khizar Abbas,Permanent,Sales Associate Footwear,SAF,20-Jun-2022,Stylo Retial
+2454,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000027870,Ameer Hamza,Permanent,Sales Associate Footwear,SAF,5-Apr-2023,Stylo Retial
+2455,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000039916,Ahmad,Permanent,Sales Associate Non Footwear,SANF,15-Oct-2025,Stylo Retial
+2456,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000036602,Asad Manzoor,Permanent,Sales Associate Footwear,SAF,5-Feb-2025,Stylo Retial
+2457,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000039024,Wasim Sajjad,Trainee,Imam Masjid,G2,18-Jun-2025,Stylo Retial
+2458,Danish Zaib,Bronze,104016,CS Shalimar Link Rd WH,000041093,Syeda Momna Kanwal Zaidi,Permanent,Sales Associate Non Footwear,SANF,2-Feb-2026,Stylo Retial
+2459,Danish Zaib,Silver,104016,CS Shalimar Link Rd WH,000044970,Afia,Trainee,Sales Associate Non Footwear,SANF,6-Nov-2026,Stylo Retial
+2523,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000033777,Chaudhry Nouman,Permanent,Stock Controller,SC,9-May-2024,Stylo Retial
+2524,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000041087,Khadija Gul,Permanent,Sales Associate Non Footwear,SANF,2-Jan-2026,Stylo Retial
+2525,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000042970,Laiba,Permanent,Sales Associate Non Footwear,SANF,14-May-2026,Stylo Retial
+2526,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000034668,Afaq Saleem,Permanent,Sales Associate Non Footwear,SANF,4-Sep-2024,Stylo Retial
+2527,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000038917,Abdul Rehman,Permanent,Sales Associate Footwear,SAF,6-Jun-2025,Stylo Retial
+2528,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000030800,Rehman Arif,Permanent,Store Manager,M2,1-Jul-2024,Stylo Retial
+2529,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH CSFatehGarh LHR WH,000000350,Fayyaz Iqbal,Permanent,Sales Associate Footwear,SAF,27-Sep-2011,Stylo Retial
+2530,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH CSEatehGarhIHRWH,000023760,Hamza Shafiq Hamza Shafia,Permanent,Sales Associate Footwear,SAF,6-Jun-2022,Stylo Retial
+2531,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000031729,Mr. Muhammad Ramzan,Trainee,Imam Masjid,G2,27-Jan-2024,Stylo Retial
+2532,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000034965,Muhammad Farhan,Permanent,Sales Associate Footwear,SAF,1-Oct-2024,Stylo Retial
+2554,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000012254,Sanaullah Riaz,Permanent,Sales Associate Footwear,SAF,1-May-2019,Stylo Retial
+2555,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000034614,Muhammad Ahmed,Permanent,Sales Associate Non Footwear,SANF,12-Sep-2024,Stylo Retial
+2556,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000041207,Eman,Permanent,Sales Associate Non Footwear,SANF,2-Feb-2026,Stylo Retial
+2557,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000041391,Aliza Shamshad,Permanent,Sales Associate Non Footwear,SANF,11-Feb-2026,Stylo Retial
+2558,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000013986,Sami Ullah,Permanent,Store Manager,M2,5-Apr-2021,Stylo Retial
+2559,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000044070,Ghulam Abbas,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+2560,Danish Zaib,Bronze,104026,CS Gujrat GT Rd WH,000044688,Saqlain Zafar,Permanent,Stock Controller,SC,1-Oct-2026,Stylo Retial
+2703,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000008368,Mudasar Gulfaraz,Permanent,Sales Associate Footwear,SAF,1-Feb-2015,Stylo AJK Retail
+2704,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000019978,Mr. Muhammad Zahid Khan,Permanent,Sales Associate Non Footwear,SANF,10-Jul-2021,Stylo AJK Retail
+2705,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000024192,Waqar Ahmed,Permanent,Sales Associate Footwear,SAF,18-Jul-2022,Stylo AJK Retail
+2706,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000036676,Muahmmad Umer,Permanent,Sales Associate Non Footwear,SANF,10-Feb-2025,Stylo AJK Retail
+2707,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000038757,Muhammad Mobeen,Permanent,Stock Controller,SC,15-May-2025,Stylo AJK Retail
+2708,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000034274,Jawad Farooq,Permanent,Sales Associate Footwear,SAF,1-Aug-2024,Stylo AJK Retail
+2709,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000036881,Sohail Mushtaq,Permanent,Sales Associate Footwear,SAF,19-Feb-2025,Stylo AJK Retail
+2710,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000041206,Hifsa Rahim,Permanent,Sales Associate Non Footwear,SANF,10-Feb-2026,Stylo AJK Retail
+2711,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000003414,Majid Hussain,Permanent,Store Manager,M2,16-Jan-2012,Stylo AJK Retail
+2712,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000043347,Tuba Siddique,Permanent,Sales Associate Non Footwear,SANF,11-Jul-2026,Stylo AJK Retail
+2713,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000043284,Muhammad Waleed Munshi,Permanent,Stock Controller,SC,1-Jun-2026,Stylo AJK Retail
+2714,Danish Zaib,Silver,104044,CS Mirpur AJK WH,000043455,M Zeeshan Ilyas,Permanent,Stock Controller,SC,18-Jul-2026,Stylo AJK Retail
+2715,Danish Zaib,Silver,104045,CS Okara WH,000025251,Ali Shan,Permanent,Sales Associate Footwear,SAF,10-Oct-2022,Stylo Retial
+2716,Danish Zaib,Silver,104045,CS Okara WH,000040063,Numan Ahmad,Permanent,Stock Controller,SC,4-Nov-2025,Stylo Retial
+2717,Danish Zaib,Silver,104045,CS Okara WH,000035930,Saqlain Haider,Permanent,Sales Associate Non Footwear,SANF,15-Dec-2024,Stylo Retial
+2718,Danish Zaib,Silver,104045,CS Okara WH,000040620,Mubashar Qayyum Khokhar,Permanent,Sales Associate Footwear,SAF,10-Dec-2025,Stylo Retial
+2719,Danish Zaib,Silver,104045,CS Okara WH,000041385,Anam Iqbal,Permanent,Sales Associate Non Footwear,SANF,17-Feb-2026,Stylo Retial
+2720,Danish Zaib,Silver,104045,CS Okara WH,000041386,Tayyba Rasheed,Permanent,Sales Associate Non Footwear,SANF,21-Feb-2026,Stylo Retial
+2721,Danish Zaib,Silver,104045,CS Okara WH,000000870,Sadaam Saleem,Permanent,Store Manager,M2,1-Jul-2008,Stylo Retial
+2722,Danish Zaib,Silver,104045,CS Okara WH,000035631,Ali Ahmad,Permanent,Sales Associate Footwear,SAF,26-Nov-2024,Stylo Retial
+2723,Danish Zaib,Silver,104045,CS Okara WH,000028941,Ali Haider,Permanent,Retail Coordinator,RC,11-Jul-2023,Stylo Retial
+2724,Danish Zaib,Silver,104045,CS Okara WH,000044835,Fahad Shafique,Trainee,Stock Controller,SC,20-Oct-2026,Stylo Retial
+2725,Danish Zaib,Silver,104045,CS Okara WH,000038830,Muhammad Adnan Akram,Permanent,Sales Associate Footwear,SAF,21-May-2025,Stylo Retial
+2726,Danish Zaib,Silver,104045,CS Okara WH,000032473,Muhammad Jahanzaib,Permanent,Sales Associate Non Footwear,SANF,9-Jun-2024,Stylo Retial
+2727,Danish Zaib,Silver,104045,CS Okara WH,000044966,Abdul Manan,Trainee,Stock Controller,SC,5-Nov-2026,Stylo Retial
+2728,Danish Zaib,Silver,104046,CS Sargodha WH,000028366,Syed Asad Abbas,Permanent,Retail Coordinator,RC,1-Jun-2023,Stylo Retial
+2729,Danish Zaib,Silver,104046,CS Sargodha WH,000037358,Muhammad Mohsin,Permanent,Stock Controller,SC,1-Mar-2025,Stylo Retial
+2730,Danish Zaib,Silver,104046,CS Sargodha WH,000031844,Zubair Akbar,Permanent,Sales Associate Footwear,SAF,17-Feb-2024,Stylo Retial
+2731,Danish Zaib,Silver,104046,CS Sargodha WH,000037212,Ali Hassan,Permanent,Sales Associate Non Footwear,SANF,5-May-2025,Stylo Retial
+2732,Danish Zaib,Silver,104046,CS Sargodha WH,000041146,Mr. Azmat Ullah,Permanent,Sales Associate Non Footwear,SANF,3-Feb-2026,Stylo Retial
+2733,Danish Zaib,Silver,104046,CS Sargodha WH,000039846,Usman Qadir,Permanent,Sales Associate Non Footwear,SANF,11-Oct-2025,Stylo Retial
+2734,Danish Zaib,Silver,104046,CS Sargodha WH,000034479,Aamir Shehzad,Permanent,Sales Associate Footwear,SAF,14-Aug-2024,Stylo Retial
+2735,Danish Zaib,Silver,104046,CS Sargodha WH,000002713,Ali Haider Kazim,Permanent,Store Manager,M2,16-Mar-2011,Stylo Retial
+2736,Danish Zaib,Silver,104046,CS Sargodha WH,000031207,Aqib Maqbool,Permanent,Gallery In-Charge,G1,3-Jan-2024,Stylo Retial
+2737,Danish Zaib,Silver,104046,CS Sargodha WH,000043604,Nosheen Akram,Permanent,Sales Associate Non Footwear,SANF,1-Aug-2026,Stylo Retial
+2738,Danish Zaib,Silver,104046,CS Sargodha WH,000043867,Tayyaba Shahbaz,Permanent,Sales Associate Non Footwear,SANF,12-Aug-2026,Stylo Retial
+2739,Danish Zaib,Silver,104046,CS Sargodha WH,000002595,Zafar Abbas Jumma,Permanent,Sales Associate Footwear,SAF,1-Feb-2011,Stylo Retial
+2740,Danish Zaib,Silver,104046,CS Sargodha WH,000041177,Saad Ali Khan,Permanent,Stock Controller,SC,5-Feb-2026,Stylo Retial
+2779,Danish Zaib,Bronze,104051,CS Joharabad WH,000012433,Jarar Mehdi,Permanent,Sales Associate Footwear,SAF,1-Oct-2019,Stylo Retial
+2780,Danish Zaib,Bronze,104051,CS Joharabad WH,000030581,Muhammad Waqas,Permanent,Sales Associate Non Footwear,SANF,7-Nov-2023,Stylo Retial
+2781,Danish Zaib,Bronze,104051,CS Joharabad WH,000002635,Tariq Mehmood,Permanent,Store Manager,M2,1-Jul-2011,Stylo Retial
+2782,Danish Zaib,Bronze,104051,CS Joharabad WH,000002588,Fazal Elahi Gull,Permanent,Sales Associate Footwear,SAF,1-Feb-2011,Stylo Retial
+2783,Danish Zaib,Bronze,104051,CSJoharabad WH,000030540,Zeeshan Ashraf,Permanent,Sales Associate Footwear,SAF,1-Nov-2023,Stylo Retial
+2784,Danish Zaib,Bronze,104051,CS Joharabad WH,000036321,Muhammad Shahzad,Permanent,Sales Associate Non Footwear,SANF,11-Jan-2025,Stylo Retial
+2785,Danish Zaib,Bronze,104051,CS Joharabad WH,000041122,Muqadas,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2026,Stylo Retial
+2786,Danish Zaib,Bronze,104051,CS Joharabad WH CSloharabadwh,000038777,Saad Abdullah,Permanent,Sales Associate Footwear,SAF,19-May-2025,Stylo Retial
+2787,Danish Zaib,Bronze,104051,CS Joharabad WH,000042950,Malaika Munir,Permanent,Sales Associate Non Footwear,SANF,5-May-2026,Stylo Retial
+2788,Danish Zaib,Bronze,104051,CS Joharabad WH,000031152,Asif Ayaz,Permanent,Gallery In-Charge,G1,19-Dec-2023,Stylo Retial
+2795,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000031429,Ahmad Sarfraz,Permanent,Sales Associate Non Footwear,SANF,15-Jan-2024,Stylo Retial
+2796,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000035862,Ali Akbar,Permanent,Sales Associate Footwear,SAF,10-Dec-2024,Stylo Retial
+2797,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000041076,Nimra Shafiq,Permanent,Sales Associate Non Footwear,SANF,2-Jan-2026,Stylo Retial
+2798,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000041075,Zahra Sarwar,Permanent,Sales Associate Non Footwear,SANF,6-Feb-2026,Stylo Retial
+2799,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000036127,Muhammad Ahsan,Permanent,Sales Associate Footwear,SAF,1-Jan-2025,Stylo Retial
+2800,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000038650,Ahsan Mehmood,Permanent,Stock Controller,SC,8-May-2025,Stylo Retial
+2801,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000040131,Abdul Jabbar,Permanent,Sales Associate Footwear,SAF,1-Nov-2025,Stylo Retial
+2802,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000008860,Mr. Muhammad Muzzamal,Permanent,Store Manager,M2,7-Nov-2015,Stylo Retial
+2803,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000025239,Mr. Ali Zulfiqar,Permanent,Retail Coordinator,RC,11-Oct-2022,Stylo Retial
+2804,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000037386,Rasheed Ahmad,Permanent,Sales Associate Footwear,SAF,13-Apr-2025,Stylo Retial
+2805,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000038998,Muhammad Iqbal,Trainee,Imam Masjid,G2,19-Jun-2025,Stylo Retial
+2806,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000041236,Abdul Basit,Permanent,Sales Associate Non Footwear,SANF,9-Feb-2026,Stylo Retial
+2807,Danish Zaib,Silver,104053,CS High Street Sahiwal WH,000043049,Muhammad Kashan,Permanent,Sales Associate Non Footwear,SANF,9-Feb-2026,Stylo Retial
+2853,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000002615,Muhammad Zubair Awan,Permanent,Sales Associate Footwear,SAF,10-Feb-2011,Stylo Retial
+2854,Danish Zaib,Bronze,104061,CS Munawan GT Road WH CS Munawan GI RoadWH,000034849,Daud Hafeez,Permanent,Sales Associate Non Footwear,SANF,18-Sep-2024,Stylo Retial
+2855,Danish Zaib,Bronze,104061,CS Munawan GT Road WH CS MunawanGT RoadWH,000035894,Muhammad Hammad Ali,Permanent,Sales Associate Footwear,SAF,15-Dec-2024,Stylo Retial
+2856,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000036603,Irfan Ali,Permanent,Sales Associate Non Footwear,SANF,1-Feb-2025,Stylo Retial
+2857,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000041159,Sufyan,Permanent,Sales Associate Footwear,SAF,2-Feb-2026,Stylo Retial
+2858,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000011912,Hamza Sajid,Permanent,Store Manager,M2,1-Nov-2018,Stylo Retial
+2859,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000042932,Rizwan Ullah,Trainee,Imam Masjid,G2,1-Apr-2026,Stylo Retial
+2860,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000043563,Muhammad Ahsan,Permanent,Stock Controller,SC,21-Jul-2026,Stylo Retial
+2861,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000044069,Hammad Ali,Permanent,Stock Controller,SC,1-Sep-2026,Stylo Retial
+2862,Danish Zaib,Bronze,104061,CS Munawan GT Road WH,000044261,Bilal Umar,Permanent,Stock Controller,SC,9-Sep-2026,Stylo Retial
+2874,Danish Zaib,Silver,104065,CS Jail Road Mandi Bahauddin WH,000011210,Abdul Jabbar,Permanent,Store Manager,M2,1-Mar-2018,Stylo Retial
+2875,Danish Zaib,Silver,104065,CS Jail Road Mandi Bahauddin WH,000026936,Daniyal Hafeez,Permanent,Sales Associate Footwear,SAF,20-Mar-2023,Stylo Retial
+2876,Danish Zaib,Silver,104065,CS Jail Road Mandi Bahauddin WH,000033003,Aisar Nisar,Permanent,Sales Associate Non Footwear,SANF,4-May-2024,Stylo Retial
+2877,Danish Zaib,Silver,104065,CSJail Road Mandi BahauddinWH,000027894,Aamir Shafique,Permanent,Retail Coordinator,RC,6-Apr-2023,Stylo Retial
+2878,Danish Zaib,Silver,104065,CSJail Road Mandi BahauddinWH,000039805,Muhammad Asad,Permanent,Stock Controller,SC,2-Oct-2025,Stylo Retial
+2879,Danish Zaib,Silver,104065,CSJail Road Mandi BahauddinWH,000041138,Rehman Ali,Permanent,Gallery In-Charge,G1,4-Feb-2026,Stylo Retial
+2880,Danish Zaib,Silver,104065,CS Jail Road Mandi Bahauddin WH,000043638,Rimsha Rani,Permanent,Sales Associate Non Footwear,SANF,1-Aug-2026,Stylo Retial
+2881,Danish Zaib,Silver,104065,CS Jail Road Mandi Bahauddin WH,000043689,Malaika Rani,Permanent,Sales Associate Non Footwear,SANF,5-Aug-2026,Stylo Retial
+2882,Danish Zaib,Silver,104065,CS Jail Road Mandi Bahauddin WH,000022061,Hammad Arshad,Permanent,Sales Associate Non Footwear,SANF,16-Dec-2021,Stylo Retial
+2883,Danish Zaib,Silver,104065,CSJail Road Mandi BahauddinWH,000029981,Muhammad Nadeem,Permanent,Sales Associate Footwear,SAF,10-Sep-2023,Stylo Retial
+2884,Danish Zaib,Silver,104065,CS Jail Road Mandi BahauddinWH CS Jail Road Mandi Bahauddin WH,000044645,Shayan Iqrar,Permanent,Stock Controller,SC,1-Oct-2026,Stylo Retial
+2885,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000007719,Hammad Ud Din,Permanent,Store Manager,M2,1-Dec-2014,Stylo AJK Retail
+2886,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000021766,Muhammad Kamran Ilyas,Permanent,Retail Coordinator,RC,1-Nov-2021,Stylo AJK Retail
+2887,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000033993,Mr. Muhammad Noman,Permanent,Sales Associate Footwear,SAF,1-Jun-2024,Stylo AJK Retail
+2888,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000036279,Mr. Hamza Sadig,Permanent,Sales Associate Non Footwear,SANF,8-Jan-2025,Stylo AJK Retail
+2889,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000039484,Faisal Sagheer,Permanent,Sales Associate Non Footwear,SANF,2-Sep-2025,Stylo AJK Retail
+2890,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000042972,Haroon Basharat,Permanent,Sales Associate Footwear,SAF,15-May-2026,Stylo AJK Retail
+2891,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000039941,Ali Aurangzeb,Permanent,Sales Associate Footwear,SAF,18-Oct-2025,Stylo AJK Retail
+2892,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000042971,Haseeb Ur Rehman,Permanent,Gallery In-Charge,G1,15-May-2026,Stylo AJK Retail
+2893,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000044521,Adrees Sharif,Permanent,Stock Controller,SC,17-Sep-2026,Stylo AJK Retail
+2894,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000038994,Touqeer Tanveer,Permanent,Sales Associate Non Footwear,SANF,,Stylo Retial
+2895,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000044967,Muhammad Arslan Mahmmood,Permanent,Stock Controller,SC,5-Nov-2026,Stylo AJK Retail
+2896,Danish Zaib,Silver,104066,CS Dolphin Chowk Mirpur AJK WH,000044968,Muhammad Sarfraz,Permanent,Stock Controller,SC,5-Nov-2026,Stylo AJK Retail
+2897,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000001513,Sohaib Shakeel Ejaz,Permanent,Store Manager,M2,10-Oct-2014,Stylo Retial
+2898,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000008032,Tauseef Zar,Permanent,Sales Associate Footwear,SAF,26-Jan-2015,Stylo Retial
+2899,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000041394,Muhammad Humayun Riaz,Permanent,Sales Associate Footwear,SAF,15-Feb-2026,Stylo Retial
+2900,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000042653,Miss. Mahnoor,Permanent,Sales Associate Non Footwear,SANF,2-Mar-2026,Stylo Retial
+2901,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000043180,Zareen Kausar,Permanent,Sales Associate Non Footwear,SANF,5-Jun-2026,Stylo Retial
+2902,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000043377,Shajar Dilshad,Permanent,Stock Controller,SC,13-Jul-2026,Stylo Retial
+2903,Danish Zaib,Silver,104067,CSIhelum CanttWH CS Jhelum Cantt WH,000043421,Muhammad Asad,Permanent,Retail Coordinator,RC,15-Jul-2026,Stylo Retial
+2904,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000041392,Shahzaib Ali,Permanent,Sales Associate Footwear,SAF,15-Feb-2026,Stylo Retial
+2905,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000041421,Muhammad Danyal Muneeb,Permanent,Gallery In-Charge,G1,21-Feb-2026,Stylo Retial
+2906,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000044301,Joel Waris,Permanent,Stock Controller,SC,14-Sep-2026,Stylo Retial
+2907,Danish Zaib,Silver,104067,CS Jhelum Cantt WH,000045000,Mir Zeb,Permanent,Stock Controller,SC,5-Nov-2026,Stylo Retial
+2907,Danish Zaib,Bronze,104023,CS Fateh Garh LHR WH,000035330,M Hussnain,Permanent,,N-A,,
