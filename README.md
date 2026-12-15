@@ -10,6 +10,10 @@ Ye ek **fully offline, browser-only** app hai — koi server, API key ya interne
 
 ## 1. Kaise chalayein
 
+**Sab se aasan (single file):** `Stylo_HR_Assistant_SingleFile.html` — ek hi HTML file, poora app (CSS + JS + data) andar. Kisi bhi computer par copy karein, double-click karein, browser me chal jayega. Koi folder, internet ya server nahi chahiye. (Ye file `python3 tools/build_single_file.py` se banti hai — `index.html` + `assets/` edit karne ke baad script dobara chalayein.)
+
+Ya **source version:**
+
 1. `index.html` ko browser (Chrome / Edge recommended) me open karein.
 2. Demo account se login karein:
 
@@ -147,6 +151,8 @@ assets/js/
     document-engine.js # DocEngine — xlsx/csv/paste analysis
   ui/app.js            # UI controller (login, chat render, voice, attach, panel)
 tools/generate_dummy_data.py
+tools/build_single_file.py  # index.html + assets/ → one-file HTML bundle
+Stylo_HR_Assistant_SingleFile.html  # built bundle (shareable)
 samples/               # sample .xlsx files (salary, attendance)
 tests/                 # assertions.js, ui_smoke.js, engine_test.js
 ```
