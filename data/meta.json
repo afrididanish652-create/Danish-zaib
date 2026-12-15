@@ -1,0 +1,19 @@
+{
+  "company": "Danish Zaib Logistics (Pvt) Ltd",
+  "sector": "Logistics & Supply Chain",
+  "country": "Pakistan",
+  "currency": "PKR",
+  "generated_on": "2026-12-15",
+  "fiscal_year": "FY2026-27",
+  "annual_revenue_pkr": 3120000000,
+  "cost_per_hire_pkr": 45000,
+  "headcount_total": 282,
+  "headcount_active": 211,
+  "leavers_total": 71,
+  "leavers_last_12_months": 48,
+  "annual_payroll_pkr": 296064000,
+  "avg_tenure_active": 5.2,
+  "revenue_per_employee_pkr": 14700000,
+  "payroll_to_revenue_pct": 9.5,
+  "note": "Synthetic demo data \u2014 replace data/employee_master.csv with your real export to make this dashboard live."
+}

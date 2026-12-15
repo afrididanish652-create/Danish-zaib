@@ -1,0 +1,226 @@
+{
+  "requisitions": [
+    {
+      "req_id": "REQ-2026-001",
+      "department": "Warehouse & Fleet",
+      "title": "Warehouse Operator",
+      "level": "L3",
+      "opened_on": "2026-10-09",
+      "target_start": "2026-12-19",
+      "status": "Offer out",
+      "age_days": 67,
+      "budgeted_salary": 45000,
+      "owner": "Hiring manager"
+    },
+    {
+      "req_id": "REQ-2026-002",
+      "department": "Finance",
+      "title": "Head of Finance",
+      "level": "L3",
+      "opened_on": "2026-11-21",
+      "target_start": "2027-01-04",
+      "status": "Open",
+      "age_days": 24,
+      "budgeted_salary": 120000,
+      "owner": "Hiring manager"
+    },
+    {
+      "req_id": "REQ-2026-003",
+      "department": "Sales",
+      "title": "Sales Associate",
+      "level": "L1",
+      "opened_on": "2026-08-17",
+      "target_start": "2026-09-29",
+      "status": "Interviewing",
+      "age_days": 120,
+      "budgeted_salary": 75000,
+      "owner": "Talent team"
+    },
+    {
+      "req_id": "REQ-2026-004",
+      "department": "Customer Support",
+      "title": "Head of Customer Support",
+      "level": "L2",
+      "opened_on": "2026-06-15",
+      "target_start": "2026-08-04",
+      "status": "Open",
+      "age_days": 183,
+      "budgeted_salary": 55000,
+      "owner": "Hiring manager"
+    },
+    {
+      "req_id": "REQ-2026-005",
+      "department": "Procurement",
+      "title": "Category Specialist",
+      "level": "L2",
+      "opened_on": "2026-09-07",
+      "target_start": "2026-10-27",
+      "status": "Offer out",
+      "age_days": 99,
+      "budgeted_salary": 110000,
+      "owner": "Hiring manager"
+    },
+    {
+      "req_id": "REQ-2026-006",
+      "department": "Compliance & HSE",
+      "title": "HSE Officer",
+      "level": "L2",
+      "opened_on": "2026-10-28",
+      "target_start": "2026-12-20",
+      "status": "Open",
+      "age_days": 48,
+      "budgeted_salary": 90000,
+      "owner": "Agency"
+    },
+    {
+      "req_id": "REQ-2026-007",
+      "department": "Procurement",
+      "title": "Procurement Associate",
+      "level": "L3",
+      "opened_on": "2026-06-23",
+      "target_start": "2026-08-30",
+      "status": "Open",
+      "age_days": 175,
+      "budgeted_salary": 120000,
+      "owner": "Agency"
+    },
+    {
+      "req_id": "REQ-2026-008",
+      "department": "Sales",
+      "title": "Head of Sales",
+      "level": "L3",
+      "opened_on": "2026-12-01",
+      "target_start": "2027-02-07",
+      "status": "Open",
+      "age_days": 14,
+      "budgeted_salary": 105000,
+      "owner": "Agency"
+    },
+    {
+      "req_id": "REQ-2026-009",
+      "department": "Operations",
+      "title": "Operations Supervisor",
+      "level": "L3",
+      "opened_on": "2026-06-10",
+      "target_start": "2026-08-24",
+      "status": "Offer out",
+      "age_days": 188,
+      "budgeted_salary": 80000,
+      "owner": "Talent team"
+    },
+    {
+      "req_id": "REQ-2026-010",
+      "department": "Operations",
+      "title": "Operations Officer",
+      "level": "L2",
+      "opened_on": "2026-11-03",
+      "target_start": "2026-12-27",
+      "status": "Open",
+      "age_days": 42,
+      "budgeted_salary": 75000,
+      "owner": "Agency"
+    },
+    {
+      "req_id": "REQ-2026-011",
+      "department": "Sales",
+      "title": "Sales Manager",
+      "level": "L1",
+      "opened_on": "2026-08-02",
+      "target_start": "2026-10-16",
+      "status": "Interviewing",
+      "age_days": 135,
+      "budgeted_salary": 110000,
+      "owner": "Talent team"
+    },
+    {
+      "req_id": "REQ-2026-012",
+      "department": "Procurement",
+      "title": "Procurement Officer",
+      "level": "L3",
+      "opened_on": "2026-08-01",
+      "target_start": "2026-09-22",
+      "status": "On hold",
+      "age_days": 136,
+      "budgeted_salary": 135000,
+      "owner": "Talent team"
+    },
+    {
+      "req_id": "REQ-2026-013",
+      "department": "Warehouse & Fleet",
+      "title": "Warehouse Operator",
+      "level": "L3",
+      "opened_on": "2026-08-09",
+      "target_start": "2026-10-12",
+      "status": "Interviewing",
+      "age_days": 128,
+      "budgeted_salary": 55000,
+      "owner": "Hiring manager"
+    },
+    {
+      "req_id": "REQ-2026-014",
+      "department": "Sales",
+      "title": "Sales Executive",
+      "level": "L3",
+      "opened_on": "2026-06-05",
+      "target_start": "2026-07-14",
+      "status": "Offer out",
+      "age_days": 193,
+      "budgeted_salary": 85000,
+      "owner": "Talent team"
+    }
+  ],
+  "headcount_plan": {
+    "Operations": 40,
+    "Sales": 33,
+    "Warehouse & Fleet": 67,
+    "Finance": 15,
+    "Human Resources": 12,
+    "IT": 12,
+    "Customer Support": 20,
+    "Administration": 6,
+    "Procurement": 10,
+    "Compliance & HSE": 6
+  },
+  "training": {
+    "Operations": {
+      "assigned": 40,
+      "completed": 26
+    },
+    "Sales": {
+      "assigned": 33,
+      "completed": 30
+    },
+    "Warehouse & Fleet": {
+      "assigned": 64,
+      "completed": 52
+    },
+    "Finance": {
+      "assigned": 14,
+      "completed": 10
+    },
+    "Human Resources": {
+      "assigned": 9,
+      "completed": 6
+    },
+    "IT": {
+      "assigned": 11,
+      "completed": 6
+    },
+    "Customer Support": {
+      "assigned": 20,
+      "completed": 17
+    },
+    "Administration": {
+      "assigned": 6,
+      "completed": 5
+    },
+    "Procurement": {
+      "assigned": 8,
+      "completed": 5
+    },
+    "Compliance & HSE": {
+      "assigned": 6,
+      "completed": 3
+    }
+  }
+}
