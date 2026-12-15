@@ -1061,6 +1061,19 @@ function refresh(){
   renderActive();
 }
 
+function refillFilters(){
+  const F = H.FILTERS();
+  const depts = [...new Set(H.ROWS().map(r=>r.department).filter(Boolean))].sort();
+  const cities = [...new Set(H.ROWS().map(r=>r.city).filter(Boolean))].sort();
+  const levels = [...new Set(H.ROWS().map(r=>r.level).filter(Boolean))].sort();
+  const fill = (id, values, label, cur) => {
+    const sel = $(id); if(!sel) return;
+    sel.innerHTML = `<option value="">All ${esc(label)}</option>` + values.map(v=>`<option value="${esc(v)}"${cur===v?" selected":""}>${esc(v)}</option>`).join("");
+  };
+  fill("#f-dept", depts, "departments", F.dept); fill("#f-city", cities, "cities", F.city); fill("#f-level", levels, "levels", F.level);
+  if($("#f-status")) $("#f-status").innerHTML = `<option value="">All statuses</option><option value="Active"${F.status==="Active"?" selected":""}>Active</option><option value="Inactive"${F.status==="Inactive"?" selected":""}>Inactive / leavers</option>`;
+}
+
 function initShell(){
   const meta = H.STORE.meta || {};
   const [y, mo, d] = (meta.generated_on || "").split("-");
@@ -1068,16 +1081,7 @@ function initShell(){
   if($("#gen-date")) $("#gen-date").textContent = genLabel;
   if($("#company-name")) $("#company-name").textContent = meta.company || "HR Command Center";
 
-  // filter dropdowns
-  const depts = [...new Set(H.ROWS().map(r=>r.department))].sort();
-  const cities = [...new Set(H.ROWS().map(r=>r.city).filter(Boolean))].sort();
-  const levels = [...new Set(H.ROWS().map(r=>r.level).filter(Boolean))].sort();
-  const fill = (id, values, label) => {
-    const sel = $(id); if(!sel) return;
-    sel.innerHTML = `<option value="">All ${esc(label)}</option>` + values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
-  };
-  fill("#f-dept", depts, "departments"); fill("#f-city", cities, "cities"); fill("#f-level", levels, "levels");
-  if($("#f-status")) $("#f-status").innerHTML = `<option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive / leavers</option>`;
+  refillFilters();
 
   $("#f-dept")?.addEventListener("change", e=>{ H.setFilters({dept:e.target.value}); page=1; refresh(); });
   $("#f-city")?.addEventListener("change", e=>{ H.setFilters({city:e.target.value}); page=1; refresh(); });
@@ -1100,6 +1104,17 @@ function initShell(){
   showTab(TAB);
   refresh();
 }
+
+// exposed for the uploader (assets/upload.js) — rebuild everything after new data is loaded
+window.HR_UI = {
+  refreshAll: function(){
+    const meta = H.STORE.meta || {};
+    if($("#company-name")) $("#company-name").textContent = meta.company || "HR Command Center";
+    const [y, mo, d] = (meta.generated_on || "").split("-");
+    if($("#gen-date")) $("#gen-date").textContent = y ? `${d} ${MONTHS[+mo-1]} ${y}` : "";
+    refillFilters(); page = 1; refresh();
+  }
+};
 
 // called from app.js after normalise()
 window.initUI = function(){

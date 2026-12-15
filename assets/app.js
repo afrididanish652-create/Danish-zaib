@@ -87,7 +87,16 @@ async function boot(){
     }
   }
   normalise();
+  // uploaded dataset (browser upload) localStorage se restore karein agar mojood hai
+  try{
+    const saved = localStorage.getItem("dz_upload_v1");
+    if(saved){
+      const d = JSON.parse(saved);
+      if(d && d.columns && d.rows){ STORE.columns = d.columns; STORE.rows = d.rows; if(d.meta) STORE.meta = Object.assign({}, STORE.meta, d.meta); normalise(); }
+    }
+  }catch(e){ /* localStorage unavailable (file://) — ignore */ }
   if(window.initUI) window.initUI();
+  if(window.Upload) window.Upload.afterBoot();
 }
 
 // ---------------------------------------------------------------------------
@@ -260,6 +269,7 @@ function normalise(){
   ROWS.forEach(r=>{ if(r.manager_id){ if(idSet.has(r.manager_id)) mgrIdHits++; else if(nameToId[r.manager_id.trim().toLowerCase()]) mgrNameHits++; } });
   if(mgrNameHits > mgrIdHits && mgrNameHits > 0){
     ROWS.forEach(r=>{ if(r.manager_id && !idSet.has(r.manager_id)){ const id = nameToId[r.manager_id.trim().toLowerCase()]; if(id) r.manager_id = id; } });
+    ROWS.forEach(r => { r.manager_name = r.manager_id && byId[r.manager_id] ? byId[r.manager_id].name : ""; });
   }
 
   // org derivations (only if the export doesn't already provide them)
@@ -663,7 +673,14 @@ window.HR = { $, $$, esc, fmtInt, fmt, fmtPct, fmtPKR, fmtPKRfull, MONTHS, daysB
   STORE, ROWS:()=>ROWS, VIEW:()=>VIEW, FILTERS:()=>FILTERS, applyFilters:()=>applyFilters(), activeOf, baseView, metrics,
   TODAY, isoDate, addDays, monthKey, monthLabel, lastMonths, toISO, svgOpen, niceMax, svgText, hbars, columns,
   groupedColumns, stackedBar, scatter, histogram, lineChart, donut, legend, scoreBar, riskChip, critFoot,
-  statBox, sortRows, normalise, boot, setFilters:(f)=>{ Object.assign(FILTERS,f); } };
+  statBox, sortRows, normalise, boot, setFilters:(f)=>{ Object.assign(FILTERS,f); },
+  canonHeader, ALIASES,
+  setData:(columns, rows, meta)=>{
+    STORE.columns = columns; STORE.rows = rows;
+    if(meta) STORE.meta = Object.assign({}, STORE.meta, meta);
+    normalise();
+  },
+  getStore:()=>STORE };
 
 document.addEventListener("DOMContentLoaded", boot);
 })();

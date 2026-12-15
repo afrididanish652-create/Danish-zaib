@@ -47,6 +47,28 @@ python3 scripts/build_single_html.py   # -> hr-dashboard-single.html (share karn
 ```
 
 
+
+## Excel / CSV upload — browser se seedha
+
+Dashboard ke top bar mein **"⬆ Excel / CSV upload"** button hai. `.xlsx` ya `.csv` choose karein:
+
+1. Sheet select karein (multi-sheet Excel chalega), header row chunein (default auto-detect)
+2. Column mapping dikhti hai — auto-detect ho jati hai, koi column manually bhi map kar sakte hain
+3. Preview dekh kar **Apply** dabayein — data is browser mein save (localStorage) ho jata hai
+
+**Koi server par data nahi jata** — sab kuch browser mein process hota hai.
+Purani `.xls` (Excel 97-2003) file support nahi — Excel mein *Save As → .xlsx / CSV* karein (ya `scripts/apply_data.py` use karein).
+
+### CLI se bhi (XLSX ya CSV)
+
+```bash
+python3 scripts/apply_data.py apni_file.xlsx --company "Danish Zaib" --revenue 3120000000
+python3 scripts/build_embed.py && python3 scripts/build_single_html.py
+```
+(`apply_data.py` ke liye XLSX par `pip install openpyxl` chahiye; CSV par kuch nahi.)
+
+**Upload ki hui file 100% local hai** — agar aap mujhe data dena chahein to CSV/XLSX chat mein attach karein, ya column names + 2-3 sample rows paste kar dein, main dashboard aapke data par rebuild kar dunga.
+
 ## Apna data kaise daalein (2 tareeqe)
 
 ### Tareeqa 1 — Sirf 5–6 columns wali simple Excel/CSV (sab se aasan)

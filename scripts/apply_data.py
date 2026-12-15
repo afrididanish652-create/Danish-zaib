@@ -86,9 +86,28 @@ def main():
     if not src.exists():
         sys.exit(f"File nahi mili: {src}")
 
-    # read (utf-8-sig handles Excel BOM)
-    with open(src, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.reader(f))
+    # read: CSV (utf-8-sig handles Excel BOM) ya XLSX (openpyxl)
+    if src.suffix.lower() in (".xlsx", ".xlsm"):
+        try:
+            import openpyxl
+        except ImportError:
+            sys.exit("XLSX padhne ke liye openpyxl chahiye: pip install openpyxl  (ya Excel se CSV save karke dein)")
+        wb = openpyxl.load_workbook(src, data_only=True, read_only=True)
+        ws = wb[wb.sheetnames[0]]
+        rows = []
+        for r in ws.iter_rows(values_only=True):
+            vals = []
+            for v in r:
+                if v is None: vals.append("")
+                elif hasattr(v, "isoformat"): vals.append(v.date().isoformat() if hasattr(v, "date") else v.isoformat())
+                else: vals.append(str(v))
+            rows.append(vals)
+        # drop leading title rows without data: find row with most non-empty headers
+        best = max(range(min(6, len(rows))), key=lambda i: sum(1 for x in rows[i] if str(x).strip()))
+        rows = rows[best:]
+    else:
+        with open(src, encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f))
     if not rows:
         sys.exit("CSV khali hai")
     header = [h.strip() for h in rows[0]]
