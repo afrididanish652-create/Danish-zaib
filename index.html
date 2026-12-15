@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danish Zaib · HR Command Center</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f5c4b'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23f0c15a' font-family='Arial' font-weight='800'>DZ</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">DZ</div>
+    <div>
+      <h1 id="company-name">Danish Zaib · HR Command Center</h1>
+      <small>Employee Master Data Dashboard · Pakistan</small>
+    </div>
+  </div>
+  <div class="top-meta">
+    <span class="pill">Data as of <b id="gen-date">—</b></span>
+    <span class="pill">Demo data · <b>synthetic</b></span>
+    <button class="btn-ghost" id="print-btn" onclick="window.print()">Print view</button>
+  </div>
+</header>
+
+<div class="filterbar">
+  <div class="field"><label for="f-dept">Department</label><select id="f-dept"></select></div>
+  <div class="field"><label for="f-city">City</label><select id="f-city"></select></div>
+  <div class="field"><label for="f-level">Level</label><select id="f-level"></select></div>
+  <div class="field"><label for="f-status">Status</label><select id="f-status"></select></div>
+  <div class="field"><label>&nbsp;</label><button class="btn sec" id="f-reset">Reset filters</button></div>
+</div>
+<div class="hint" id="filter-hint">Loading data…</div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="exec">Executive Summary</button>
+  <button class="tab" data-tab="people">People &amp; Org</button>
+  <button class="tab" data-tab="attrition">Attrition</button>
+  <button class="tab" data-tab="payroll">Payroll &amp; Cost</button>
+  <button class="tab" data-tab="table">Master Data</button>
+  <button class="tab" data-tab="quality">Data Quality</button>
+  <button class="tab" data-tab="plan">Critical Review &amp; Plan</button>
+</nav>
+
+<main>
+  <section class="page active" id="page-exec"></section>
+  <section class="page" id="page-people"></section>
+  <section class="page" id="page-attrition"></section>
+  <section class="page" id="page-payroll"></section>
+  <section class="page" id="page-table"></section>
+  <section class="page" id="page-quality"></section>
+  <section class="page" id="page-plan"></section>
+</main>
+
+<footer>
+  <b>Danish Zaib · HR Command Center</b> — demo data (synthetic, no real personal data). Replace <code>data/employee_master.csv</code> with your real export and run <code>python3 scripts/build_embed.py</code>.<br>
+  Every KPI has a ⚠ critical note — read it before showing numbers to management.
+</footer>
+
+<!-- data is embedded by scripts/build_embed.py so this file works by double-click (file://) -->
+<script src="data/embed.js"></script>
+<script src="assets/sheet.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/upload.js"></script>
+</body>
+</html>

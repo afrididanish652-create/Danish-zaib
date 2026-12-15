@@ -1,0 +1,5 @@
+Employee Code,Employee Name,Gender,Date of Birth,City,Department,Designation,Grade,Manager Code,Joining Date,Leaving Date,Employment Status,Exit Type,Exit Reason,Gross Salary,House Allowance,Bonus,Overtime,Deductions,Net Salary,Work Mode,Qualification,Shift,Performance Rating,Engagement Score,Attendance %,Last Review Date,Leave Balance,Contract Expiry
+EMP-001,Ayesha Khan,F,1990-04-12,Lahore,Finance,Finance Manager,L4,,2016-03-01,,Working,,,145000,20000,30000,0,18000,177000,On-site,Master's,Day,4.5,82,97,2026-07-10,12,2027-06-30
+EMP-002,Bilal Ahmed,M,1994-09-23,Karachi,Operations,Operations Officer,L2,EMP-001,2019-11-15,,Active,,,65000,8000,5000,3000,4200,76800,On-site,Bachelor's,Evening,3.8,71,92,2026-06-15,9,2027-03-15
+EMP-003,Sana Malik,F,1996-01-30,Lahore,Customer Support,Support Agent,L1,EMP-001,2023-02-20,2026-08-31,Resigned,Voluntary,Better opportunity,45000,5000,0,2000,1500,50500,Hybrid,Intermediate,Night,3.2,48,88,2025-12-01,0,2026-08-31
+EMP-004,Usman Tariq,M,1988-06-05,Islamabad,IT,Senior Software Engineer,L3,EMP-001,2018-05-10,,Active,,,180000,25000,40000,0,32000,213000,Remote,Master's,Day,4.7,85,99,2026-09-01,15,2027-01-20
